@@ -1,0 +1,124 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --sm-primary: #725CFF;
+    --sm-secondary: #23C6B7;
+    --sm-accent: #FFB86B;
+    --sm-bg-light: #F6F7FF;
+    --sm-bg-dark: #101322;
+    --sm-success: #2ECC91;
+    --sm-warning: #FFB547;
+    --sm-danger: #FF647C;
+
+    --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: 'Inter', system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html[dir="rtl"],
+  html[lang="ar"] {
+    --font-sans: 'Cairo', 'Tajawal', system-ui, sans-serif;
+    --font-display: 'Cairo', 'Tajawal', system-ui, sans-serif;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--sm-bg-light);
+  }
+
+  html.dark {
+    background-color: var(--sm-bg-dark);
+    color-scheme: dark;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes subtleFloat {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes orbDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(24px, -18px, 0) scale(1.06);
+  }
+  66% {
+    transform: translate3d(-18px, 16px, 0) scale(0.95);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes speakingRing {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(35, 198, 183, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(35, 198, 183, 0);
+  }
+}
+
+.animate-subtle-float {
+  animation: subtleFloat 7s ease-in-out infinite;
+}
+
+.animate-orb-drift {
+  animation: orbDrift 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgba(114, 92, 255, 0.12) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmerSweep 1.6s linear infinite;
+}
+
+.animate-speaking-ring {
+  animation: speakingRing 1.4s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-subtle-float,
+  .animate-orb-drift,
+  .animate-shimmer,
+  .animate-speaking-ring {
+    animation: none !important;
+  }
+}
+
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
