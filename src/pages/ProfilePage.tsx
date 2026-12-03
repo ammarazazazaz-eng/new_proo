@@ -5,7 +5,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { useToast } from '../contexts/ToastContext';
 import { COUNTRIES, getCountryFlag, REGIONAL_COMMUNITIES, REGIONS } from '../lib/i18n';
 import { assetUrl } from '../lib/runtimeConfig';
-import { MotionButton, MotionCard } from '../components/MotionPrimitives';
+import { MotionAvatar, MotionButton, MotionCard } from '../components/MotionPrimitives';
 
 const AVATAR_PRESETS = [
   assetUrl('src/assets/images/avatar_scholar_showcase_1796245667798.jpg'),
@@ -98,12 +98,12 @@ export function ProfilePage() {
       </div>
 
       {/* Summary Banner */}
-      <MotionCard className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#171B2E]/95 flex flex-wrap items-center justify-between gap-4">
+      <MotionCard className="p-6 rounded-2xl sm-glass-card flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          <img
+          <MotionAvatar
             src={avatarUrl || AVATAR_PRESETS[0]}
             alt={username || 'Avatar'}
-            referrerPolicy="no-referrer"
+            highlight
             className="w-16 h-16 rounded-full object-cover border-2 border-[#725CFF]/40"
           />
           <div>
@@ -136,7 +136,7 @@ export function ProfilePage() {
       <MotionCard delay={0.05}>
         <form
           onSubmit={handleSave}
-          className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#171B2E]/95 space-y-5"
+          className="p-6 rounded-2xl sm-glass-card space-y-5"
         >
           <div className="grid sm:grid-cols-2 gap-4">
             <div className="space-y-1">

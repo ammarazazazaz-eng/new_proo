@@ -17,7 +17,7 @@ import { useToast } from '../contexts/ToastContext';
 import { db, handleFirestoreError, makeSafeId, OperationType } from '../lib/firebase';
 import { COUNTRIES, getCountryFlag } from '../lib/i18n';
 import { assetUrl } from '../lib/runtimeConfig';
-import { AnimatedEmptyState, MotionCard, SkeletonCard } from '../components/MotionPrimitives';
+import { AnimatedEmptyState, MotionButton, MotionCard, SkeletonCard } from '../components/MotionPrimitives';
 import { RoomType, StudyRoom } from '../types/studymate';
 
 const ROOM_TYPES: RoomType[] = [
@@ -213,13 +213,13 @@ export function DiscoverRoomsPage({ onEnterRoom }: DiscoverRoomsPageProps) {
           <h2 className="text-2xl font-bold tracking-tight">{t('rooms.discoverTitle')}</h2>
           <p className="text-sm text-slate-500 dark:text-slate-400">{t('rooms.discoverSubtitle')}</p>
         </div>
-        <button
+        <MotionButton
           onClick={() => setShowCreate(true)}
-          className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-xl bg-[#725CFF] text-white hover:bg-[#5e48eb] shadow-sm whitespace-nowrap"
+          className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-xl bg-[#725CFF] text-white hover:bg-[#5e48eb] shadow-md shadow-[#725CFF]/25 whitespace-nowrap"
         >
           <Plus className="w-4 h-4" />
           <span>{t('rooms.createRoomBtn')}</span>
-        </button>
+        </MotionButton>
       </div>
 
       {/* Filters & Invite Code */}
@@ -232,13 +232,13 @@ export function DiscoverRoomsPage({ onEnterRoom }: DiscoverRoomsPageProps) {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder={t('rooms.searchPlaceholder')}
-              className="w-full ps-9 pe-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#161A30]"
+              className="w-full ps-9 pe-3 py-2 text-sm rounded-xl sm-glass-card"
             />
           </div>
           <select
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value)}
-            className="px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#161A30]"
+            className="px-3 py-2 text-sm rounded-xl sm-glass-card"
           >
             <option value="all">{t('rooms.allTypes')}</option>
             {ROOM_TYPES.map((rt) => (
@@ -257,15 +257,15 @@ export function DiscoverRoomsPage({ onEnterRoom }: DiscoverRoomsPageProps) {
               value={inviteCodeInput}
               onChange={(e) => setInviteCodeInput(e.target.value)}
               placeholder={t('rooms.joinCodePlaceholder')}
-              className="w-full ps-9 pe-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#161A30]"
+              className="w-full ps-9 pe-3 py-2 text-sm rounded-xl sm-glass-card"
             />
           </div>
-          <button
+          <MotionButton
             type="submit"
-            className="px-3.5 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#161A30] hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap"
+            className="px-3.5 py-2 text-xs font-semibold rounded-xl sm-glass-card sm-glass-card-hover whitespace-nowrap"
           >
             {t('rooms.joinByCodeBtn')}
-          </button>
+          </MotionButton>
         </form>
       </div>
 
@@ -299,7 +299,7 @@ export function DiscoverRoomsPage({ onEnterRoom }: DiscoverRoomsPageProps) {
               key={room.id}
               interactive
               delay={Math.min(0.25, idx * 0.04)}
-              className="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#161A30] flex flex-col shadow-xs"
+              className="rounded-2xl overflow-hidden sm-glass-card sm-glass-card-hover flex flex-col"
             >
               <div className="aspect-[16/9] bg-slate-200 dark:bg-slate-800 relative overflow-hidden">
                 <img
@@ -361,10 +361,11 @@ export function DiscoverRoomsPage({ onEnterRoom }: DiscoverRoomsPageProps) {
             className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4"
           >
             <motion.div
-              initial={{ scale: 0.95, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.95, opacity: 0 }}
-              className="w-full max-w-lg rounded-2xl bg-white dark:bg-[#161A30] border border-slate-200 dark:border-slate-800 p-6 space-y-5 max-h-[90vh] overflow-y-auto shadow-2xl"
+              initial={{ scale: 0.94, opacity: 0, y: 12 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.96, opacity: 0, y: 8 }}
+              transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+              className="w-full max-w-lg rounded-2xl sm-glass-modal p-6 space-y-5 max-h-[90vh] overflow-y-auto"
             >
               <div className="flex items-center justify-between">
                 <h3 className="text-lg font-bold">{t('rooms.modalTitle')}</h3>

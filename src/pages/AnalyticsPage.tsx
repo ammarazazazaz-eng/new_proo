@@ -151,7 +151,7 @@ export function AnalyticsPage() {
 
       {/* KPI Row */}
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <MotionCard className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#171B2E]/95 space-y-1.5">
+        <MotionCard interactive className="p-5 rounded-2xl sm-glass-card sm-glass-card-hover space-y-1.5">
           <div className="flex items-center justify-between text-xs text-slate-500">
             <span>{t('analytics.totalHours')}</span>
             <Clock className="w-4 h-4 text-[#725CFF]" />
@@ -168,7 +168,7 @@ export function AnalyticsPage() {
           </div>
         </MotionCard>
 
-        <MotionCard delay={0.04} className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#171B2E]/95 space-y-1.5">
+        <MotionCard delay={0.04} interactive className="p-5 rounded-2xl sm-glass-card sm-glass-card-hover space-y-1.5">
           <div className="flex items-center justify-between text-xs text-slate-500">
             <span>{t('analytics.sessions')}</span>
             <BarChart3 className="w-4 h-4 text-[#2ECC91]" />
@@ -181,7 +181,7 @@ export function AnalyticsPage() {
           </div>
         </MotionCard>
 
-        <MotionCard delay={0.08} className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#171B2E]/95 space-y-1.5">
+        <MotionCard delay={0.08} interactive className="p-5 rounded-2xl sm-glass-card sm-glass-card-hover space-y-1.5">
           <div className="flex items-center justify-between text-xs text-slate-500">
             <span>{t('analytics.longestStreak')}</span>
             <Flame className="w-4 h-4 text-[#FF647C]" />
@@ -197,7 +197,7 @@ export function AnalyticsPage() {
           </div>
         </MotionCard>
 
-        <MotionCard delay={0.12} className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#171B2E]/95 space-y-1.5">
+        <MotionCard delay={0.12} interactive className="p-5 rounded-2xl sm-glass-card sm-glass-card-hover space-y-1.5">
           <div className="flex items-center justify-between text-xs text-slate-500">
             <span>{t('analytics.goalsProgress')}</span>
             <Target className="w-4 h-4 text-[#FFB86B]" />
@@ -211,7 +211,7 @@ export function AnalyticsPage() {
 
       {/* Interactive Charts */}
       <div className="grid lg:grid-cols-12 gap-6">
-        <MotionCard delay={0.08} className="lg:col-span-7 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#171B2E]/95 space-y-4">
+        <MotionCard delay={0.08} className="lg:col-span-7 p-6 rounded-2xl sm-glass-card space-y-4">
           <h3 className="text-base font-bold">{t('analytics.weekdayChart')}</h3>
           {loading ? (
             <div className="h-64 flex items-center justify-center text-xs text-slate-500">
@@ -232,7 +232,7 @@ export function AnalyticsPage() {
           )}
         </MotionCard>
 
-        <MotionCard delay={0.12} className="lg:col-span-5 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#171B2E]/95 space-y-4">
+        <MotionCard delay={0.12} className="lg:col-span-5 p-6 rounded-2xl sm-glass-card space-y-4">
           <h3 className="text-base font-bold">{t('analytics.bySubject')}</h3>
           {stats.subjectTotals.length === 0 ? (
             <AnimatedEmptyState title={t('common.noData')} description={t('analytics.noSessions')} />
@@ -263,7 +263,7 @@ export function AnalyticsPage() {
       </div>
 
       {/* Verified Session History */}
-      <MotionCard delay={0.15} className="sm-responsive-table-wrap rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#171B2E]/95 overflow-x-auto">
+      <MotionCard delay={0.15} className="sm-responsive-table-wrap rounded-2xl sm-glass-card overflow-x-auto">
         <div className="p-4 border-b border-slate-200 dark:border-slate-800 font-bold text-sm">
           {t('analytics.recentSessions')}
         </div>

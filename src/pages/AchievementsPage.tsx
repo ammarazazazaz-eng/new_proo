@@ -8,6 +8,7 @@ import {
   AnimatedCounter,
   MotionButton,
   MotionCard,
+  MotionProgressBar,
   triggerCelebrationConfetti,
 } from '../components/MotionPrimitives';
 
@@ -77,7 +78,7 @@ export function AchievementsPage() {
       </div>
 
       {/* Level & Experience Card */}
-      <MotionCard className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#171B2E]/95 space-y-5">
+      <MotionCard className="p-6 rounded-2xl sm-glass-card space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 rounded-2xl bg-[#FFB86B]/15 text-[#d98424] dark:text-[#FFB86B] flex items-center justify-center">
@@ -103,12 +104,7 @@ export function AchievementsPage() {
           </div>
         </div>
 
-        <div className="h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-          <div
-            className="h-full bg-gradient-to-r from-[#725CFF] to-[#23C6B7] transition-all duration-500"
-            style={{ width: `${levelInfo.percent}%` }}
-          />
-        </div>
+        <MotionProgressBar percent={levelInfo.percent} className="h-2.5 rounded-full bg-slate-200/70 dark:bg-slate-800/80 overflow-hidden" />
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 pt-2">
           {LEVEL_TIERS.map((tier) => {
@@ -134,7 +130,7 @@ export function AchievementsPage() {
 
       {/* Daily Missions & Weekly Challenges */}
       <div className="grid lg:grid-cols-2 gap-6">
-        <MotionCard delay={0.05} className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#171B2E]/95 space-y-4">
+        <MotionCard delay={0.05} className="p-5 rounded-2xl sm-glass-card space-y-4">
           <div className="flex items-center gap-2 font-bold text-base">
             <Target className="w-4 h-4 text-[#725CFF]" />
             <span>{t('achievements.dailyMissions')}</span>
@@ -143,7 +139,7 @@ export function AchievementsPage() {
             {dailyMissions.map((m) => (
               <div
                 key={m.title}
-                className="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-800 text-xs"
+                className="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200/70 dark:border-white/10 bg-white/40 dark:bg-slate-900/35 text-xs"
               >
                 <div className="flex items-center gap-2.5">
                   <CheckCircle2
@@ -161,7 +157,7 @@ export function AchievementsPage() {
           </div>
         </MotionCard>
 
-        <MotionCard delay={0.1} className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#171B2E]/95 space-y-4">
+        <MotionCard delay={0.1} className="p-5 rounded-2xl sm-glass-card space-y-4">
           <div className="flex items-center gap-2 font-bold text-base">
             <Award className="w-4 h-4 text-[#FFB86B]" />
             <span>{t('achievements.weeklyChallenges')}</span>
@@ -177,9 +173,11 @@ export function AchievementsPage() {
                       {c.progress}/{c.target} · {c.reward}
                     </span>
                   </div>
-                  <div className="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-                    <div className="h-full bg-[#FFB86B]" style={{ width: `${pct}%` }} />
-                  </div>
+                  <MotionProgressBar
+                    percent={pct}
+                    className="h-1.5 rounded-full bg-slate-200/70 dark:bg-slate-800/80 overflow-hidden"
+                    barClassName="h-full bg-[#FFB86B]"
+                  />
                 </div>
               );
             })}
@@ -201,10 +199,10 @@ export function AchievementsPage() {
                 delay={Math.min(0.24, idx * 0.03)}
                 interactive={unlocked}
                 onClick={unlocked ? () => triggerCelebrationConfetti(reducedMotion) : undefined}
-                className={`p-5 rounded-2xl border space-y-2 ${
+                className={`p-5 rounded-2xl border space-y-2 backdrop-blur-xl transition-all ${
                   unlocked
-                    ? 'border-[#2ECC91]/50 bg-white/95 dark:bg-[#171B2E]/95 cursor-pointer shadow-sm'
-                    : 'border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-[#101322]/75 opacity-75'
+                    ? 'border-[#2ECC91]/55 sm-glass-card sm-glass-card-hover cursor-pointer'
+                    : 'border-slate-200/70 dark:border-white/10 bg-white/45 dark:bg-[#12162A]/55 opacity-75'
                 }`}
               >
                 <div className="flex items-center justify-between">

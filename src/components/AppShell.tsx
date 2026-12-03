@@ -119,7 +119,7 @@ export function AppShell({ currentRoute, onNavigate, pageTitle, children }: AppS
   };
 
   return (
-    <div className="min-h-screen flex relative bg-[#F6F7FF] dark:bg-[#101322] text-slate-900 dark:text-slate-100 transition-colors duration-300">
+    <div className="min-h-screen flex relative bg-transparent text-slate-900 dark:text-slate-100 transition-colors duration-300">
       <AnimatedBackground variant={currentRoute} />
 
       {/* Tablet Compact + Desktop Expandable/Collapsible Sidebar */}
@@ -127,7 +127,7 @@ export function AppShell({ currentRoute, onNavigate, pageTitle, children }: AppS
         initial={false}
         animate={{ width: effectiveCollapsed ? 78 : 256 }}
         transition={reducedMotion ? { duration: 0.01 } : { type: 'spring', stiffness: 320, damping: 32 }}
-        className="hidden md:flex md:flex-col shrink-0 border-e border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-[#15192D]/90 backdrop-blur-md z-20 overflow-hidden"
+        className="hidden md:flex md:flex-col shrink-0 border-e sm-glass-chrome z-20 overflow-hidden shadow-lg shadow-slate-950/5 dark:shadow-slate-950/35"
       >
         <div className="h-16 px-4 flex items-center justify-between gap-2 border-b border-slate-200/80 dark:border-slate-800/80">
           <button
@@ -213,11 +213,13 @@ export function AppShell({ currentRoute, onNavigate, pageTitle, children }: AppS
             title={profile?.username || t('nav.profile')}
             className={`w-full flex items-center ${effectiveCollapsed ? 'justify-center p-1.5' : 'gap-3 p-2'} rounded-xl hover:bg-slate-100/80 dark:hover:bg-slate-800/70 transition-colors text-start`}
           >
-            <img
+            <motion.img
               src={profile?.avatarUrl || assetUrl('src/assets/images/avatar_scholar_showcase_1796245667798.jpg')}
               alt={profile?.username || t('nav.profile')}
               referrerPolicy="no-referrer"
-              className="w-9 h-9 rounded-xl object-cover shrink-0 bg-slate-200 dark:bg-slate-800 ring-2 ring-[#725CFF]/25"
+              whileHover={reducedMotion ? undefined : { scale: 1.07 }}
+              transition={{ type: 'spring', stiffness: 380, damping: 22 }}
+              className="w-9 h-9 rounded-xl object-cover shrink-0 bg-slate-200 dark:bg-slate-800 ring-2 ring-[#725CFF]/35 shadow-sm"
             />
             {!effectiveCollapsed && (
               <div className="min-w-0 flex-1">
@@ -231,7 +233,7 @@ export function AppShell({ currentRoute, onNavigate, pageTitle, children }: AppS
           <button
             onClick={signOut}
             title={t('nav.signOut')}
-            className={`w-full flex items-center ${effectiveCollapsed ? 'justify-center p-2' : 'gap-2 px-3 py-2'} text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-[#FF647C] rounded-xl hover:bg-rose-50/70 dark:hover:bg-rose-950/30 transition-colors whitespace-nowrap`}
+            className={`w-full flex items-center ${effectiveCollapsed ? 'justify-center p-2' : 'gap-2 px-3 py-2'} text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-[#FF647C] rounded-xl hover:bg-rose-500/10 transition-colors whitespace-nowrap`}
           >
             <LogOut className="w-4 h-4 rtl:rotate-180 shrink-0" />
             {!effectiveCollapsed && <span>{t('nav.signOut')}</span>}
@@ -248,13 +250,13 @@ export function AppShell({ currentRoute, onNavigate, pageTitle, children }: AppS
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 md:hidden flex"
           >
-            <div className="fixed inset-0 bg-slate-950/55 backdrop-blur-xs" onClick={() => setMobileOpen(false)} />
+            <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
             <motion.aside
               initial={{ x: language === 'ar' ? 280 : -280 }}
               animate={{ x: 0 }}
               exit={{ x: language === 'ar' ? 280 : -280 }}
               transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-              className="relative w-72 max-w-[85vw] bg-white dark:bg-[#15192D] h-full flex flex-col border-e border-slate-200 dark:border-slate-800 z-10"
+              className="relative w-72 max-w-[85vw] sm-glass-modal h-full flex flex-col border-e z-10"
             >
               <div className="h-14 px-4 flex items-center justify-between border-b border-slate-200 dark:border-slate-800">
                 <span className="font-display font-bold text-lg">{t('common.brand')}</span>
@@ -311,7 +313,7 @@ export function AppShell({ currentRoute, onNavigate, pageTitle, children }: AppS
 
       {/* Main Content */}
       <div className="flex-1 min-w-0 flex flex-col relative z-10">
-        <header className="h-16 px-4 lg:px-8 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-[#15192D]/85 backdrop-blur-md flex items-center justify-between gap-4 sticky top-0 z-20">
+        <header className="h-16 px-4 lg:px-8 border-b sm-glass-chrome flex items-center justify-between gap-4 sticky top-0 z-20">
           <div className="flex items-center gap-3 min-w-0">
             <button
               onClick={() => setMobileOpen(true)}
@@ -441,7 +443,7 @@ export function AppShell({ currentRoute, onNavigate, pageTitle, children }: AppS
       </div>
 
       {/* Mobile Compact Bottom Navigation (< 768px) */}
-      <nav className="sm-mobile-bottom-nav md:hidden fixed bottom-0 inset-x-0 bg-white/95 dark:bg-[#15192D]/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 flex items-center justify-around z-40">
+      <nav className="sm-mobile-bottom-nav md:hidden fixed bottom-0 inset-x-0 sm-glass-chrome border-t flex items-center justify-around z-40">
         {[
           { route: 'dashboard' as PageRoute, label: t('nav.homeShort'), icon: LayoutDashboard },
           { route: 'discover' as PageRoute, label: t('nav.roomsShort'), icon: Compass },

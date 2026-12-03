@@ -88,11 +88,11 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
   ];
 
   return (
-    <div className="relative min-h-screen bg-[#F6F7FF] dark:bg-[#101322] text-slate-900 dark:text-slate-100 overflow-x-hidden">
+    <div className="relative min-h-screen bg-transparent text-slate-900 dark:text-slate-100 overflow-x-hidden">
       <AnimatedBackground variant="landing" />
 
       {/* Top Navigation */}
-      <header className="sticky top-0 z-30 bg-white/85 dark:bg-[#171B2E]/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80">
+      <header className="sticky top-0 z-30 sm-glass-chrome border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <a
             href="#top"
@@ -159,30 +159,30 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
             transition={{ duration: 0.35 }}
             className="lg:col-span-6 flex flex-col justify-center space-y-6"
           >
-            <div className="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-xl bg-[#725CFF]/10 border border-[#725CFF]/20 text-xs font-semibold text-[#725CFF] dark:text-[#9c8cff]">
+            <div className="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-xl bg-[#725CFF]/15 dark:bg-[#725CFF]/25 backdrop-blur-md border border-[#725CFF]/30 text-xs font-semibold text-[#5e48eb] dark:text-[#b4a7ff]">
               <Sparkles className="w-3.5 h-3.5" />
               <span>{t('landing.badge')}</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.15] text-slate-900 dark:text-slate-100 text-balance">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.15] text-slate-900 dark:text-white text-balance drop-shadow-xs">
               {t('landing.heroTitle')}
             </h1>
 
-            <p className="text-base lg:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
+            <p className="text-base lg:text-lg text-slate-700 dark:text-slate-200 leading-relaxed max-w-xl">
               {t('landing.heroSubtitle')}
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <MotionButton
                 onClick={() => onNavigate('signup')}
-                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold rounded-xl bg-gradient-to-r from-[#725CFF] to-[#5e48eb] text-white shadow-lg shadow-[#725CFF]/25 whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold rounded-xl bg-gradient-to-r from-[#725CFF] to-[#5e48eb] text-white shadow-lg shadow-[#725CFF]/30 whitespace-nowrap shrink-0"
               >
                 <span>{t('landing.startStudying')}</span>
                 <ArrowRight className="w-4 h-4 rtl:rotate-180" />
               </MotionButton>
               <MotionButton
                 onClick={() => onNavigate('signin')}
-                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#171B2E] text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold rounded-xl sm-glass-card sm-glass-card-hover text-slate-900 dark:text-slate-100 whitespace-nowrap shrink-0"
               >
                 <span>{t('nav.signIn')}</span>
               </MotionButton>
@@ -226,13 +226,13 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
       </section>
 
       {/* Study Room Types */}
-      <section id="rooms" className="relative z-10 border-t border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-[#171B2E]/80 backdrop-blur-sm py-16">
+      <section id="rooms" className="relative z-10 border-t border-white/40 dark:border-white/10 bg-white/40 dark:bg-[#0F1326]/45 backdrop-blur-md py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
           <div className="max-w-2xl space-y-2">
             <h2 className="text-2xl lg:text-3xl font-bold tracking-tight">
               {t('landing.roomsSectionTitle')}
             </h2>
-            <p className="text-sm lg:text-base text-slate-600 dark:text-slate-300">
+            <p className="text-sm lg:text-base text-slate-700 dark:text-slate-200">
               {t('landing.roomsSectionSubtitle')}
             </p>
           </div>
@@ -243,7 +243,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
                 key={room.title}
                 delay={idx * 0.06}
                 interactive
-                className="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-[#F6F7FF] dark:bg-[#101322] flex flex-col shadow-sm"
+                className="rounded-2xl overflow-hidden sm-glass-card sm-glass-card-hover flex flex-col"
               >
                 <div className="aspect-[4/3] bg-slate-200 dark:bg-slate-800 overflow-hidden">
                   <img
@@ -298,7 +298,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
                 key={cap.title}
                 delay={idx * 0.04}
                 interactive
-                className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#171B2E]/95 space-y-3 shadow-sm"
+                className="p-6 rounded-2xl sm-glass-card sm-glass-card-hover space-y-3"
               >
                 <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${cap.color}`}>
                   <Icon className="w-5 h-5" />
@@ -316,13 +316,13 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
       </section>
 
       {/* Multilingual & Regional Communities */}
-      <section id="communities" className="relative z-10 border-t border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-[#171B2E]/85 py-16">
+      <section id="communities" className="relative z-10 border-t border-white/40 dark:border-white/10 bg-white/40 dark:bg-[#0F1326]/45 backdrop-blur-md py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-4">
             <h2 className="text-2xl lg:text-3xl font-bold tracking-tight">
               {t('landing.communityTitle')}
             </h2>
-            <p className="text-sm lg:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p className="text-sm lg:text-base text-slate-700 dark:text-slate-200 leading-relaxed">
               {t('landing.communitySubtitle')}
             </p>
             <div className="pt-2">
@@ -336,7 +336,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
             </div>
           </div>
 
-          <div className="lg:col-span-5 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-[#F6F7FF] dark:bg-[#101322] space-y-4">
+          <div className="lg:col-span-5 p-6 rounded-2xl sm-glass-card space-y-4">
             <div className="flex items-center gap-2 text-sm font-bold">
               <Globe className="w-4 h-4 text-[#725CFF]" />
               <span>{t('landing.previewThemeTitle')}</span>

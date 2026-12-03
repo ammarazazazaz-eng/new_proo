@@ -1,11 +1,12 @@
 import React from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import { Bell, BellOff, Check, CheckCheck, Trash2 } from 'lucide-react';
 import { deleteDoc, doc, updateDoc } from 'firebase/firestore';
 import { useAuth } from '../contexts/AuthContext';
 import { useToast } from '../contexts/ToastContext';
 import { db } from '../lib/firebase';
-import { AnimatedEmptyState, MotionButton, MotionCard } from '../components/MotionPrimitives';
+import { AnimatedEmptyState, MotionButton } from '../components/MotionPrimitives';
 import { PageRoute } from '../types/studymate';
 
 interface NotificationsPageProps {
@@ -96,50 +97,56 @@ export function NotificationsPage({ onNavigate }: NotificationsPageProps) {
         <AnimatedEmptyState title={t('notifications.empty')} icon={<Bell className="w-6 h-6" />} />
       ) : (
         <div className="space-y-3">
-          {visibleNotifications.map((n, idx) => (
-            <MotionCard
-              key={n.id}
-              delay={Math.min(0.2, idx * 0.03)}
-              className={`p-4 rounded-2xl border flex items-start justify-between gap-4 ${
-                n.read
-                  ? 'border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-[#171B2E]/90 opacity-80'
-                  : 'border-[#725CFF]/40 bg-[#725CFF]/8 dark:bg-[#725CFF]/15'
-              }`}
-            >
-              <div
-                className="space-y-1 cursor-pointer flex-1"
-                onClick={() => {
-                  if (!n.read) updateDoc(doc(db, 'notifications', n.id), { read: true });
-                  if (n.linkTarget) onNavigate(n.linkTarget as PageRoute);
-                }}
+          <AnimatePresence initial={false}>
+            {visibleNotifications.map((n, idx) => (
+              <motion.div
+                key={n.id}
+                layout
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, x: 24, scale: 0.96 }}
+                transition={{ type: 'spring', stiffness: 320, damping: 26, delay: Math.min(0.18, idx * 0.025) }}
+                className={`p-4 rounded-2xl border flex items-start justify-between gap-4 backdrop-blur-xl ${
+                  n.read
+                    ? 'sm-glass-card opacity-80'
+                    : 'border-[#725CFF]/45 bg-[#725CFF]/12 dark:bg-[#725CFF]/20 shadow-md shadow-[#725CFF]/10'
+                }`}
               >
-                <div className="text-xs font-semibold text-[#725CFF] dark:text-[#9c8cff] capitalize">
-                  {n.type.replace('_', ' ')}
-                </div>
-                <div className="text-sm font-bold">{n.title}</div>
-                <div className="text-xs text-slate-600 dark:text-slate-300">{n.body}</div>
-              </div>
-
-              <div className="flex items-center gap-1.5 shrink-0">
-                {!n.read && (
-                  <button
-                    onClick={() => updateDoc(doc(db, 'notifications', n.id), { read: true })}
-                    className="p-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800"
-                    title={t('notifications.markRead')}
-                  >
-                    <Check className="w-3.5 h-3.5 text-[#2ECC91]" />
-                  </button>
-                )}
-                <button
-                  onClick={() => deleteDoc(doc(db, 'notifications', n.id))}
-                  className="p-1.5 rounded-xl text-slate-400 hover:text-[#FF647C]"
-                  title={t('notifications.deleteNotif')}
+                <div
+                  className="space-y-1 cursor-pointer flex-1"
+                  onClick={() => {
+                    if (!n.read) updateDoc(doc(db, 'notifications', n.id), { read: true });
+                    if (n.linkTarget) onNavigate(n.linkTarget as PageRoute);
+                  }}
                 >
-                  <Trash2 className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </MotionCard>
-          ))}
+                  <div className="text-xs font-semibold text-[#725CFF] dark:text-[#9c8cff] capitalize">
+                    {n.type.replace('_', ' ')}
+                  </div>
+                  <div className="text-sm font-bold">{n.title}</div>
+                  <div className="text-xs text-slate-600 dark:text-slate-300">{n.body}</div>
+                </div>
+
+                <div className="flex items-center gap-1.5 shrink-0">
+                  {!n.read && (
+                    <MotionButton
+                      onClick={() => updateDoc(doc(db, 'notifications', n.id), { read: true })}
+                      className="p-1.5 rounded-xl border border-slate-200/70 dark:border-slate-700 hover:bg-slate-100/80 dark:hover:bg-slate-800"
+                      title={t('notifications.markRead')}
+                    >
+                      <Check className="w-3.5 h-3.5 text-[#2ECC91]" />
+                    </MotionButton>
+                  )}
+                  <MotionButton
+                    onClick={() => deleteDoc(doc(db, 'notifications', n.id))}
+                    className="p-1.5 rounded-xl text-slate-400 hover:text-[#FF647C]"
+                    title={t('notifications.deleteNotif')}
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </MotionButton>
+                </div>
+              </motion.div>
+            ))}
+          </AnimatePresence>
         </div>
       )}
     </div>

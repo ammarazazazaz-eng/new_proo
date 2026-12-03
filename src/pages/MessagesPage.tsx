@@ -569,7 +569,7 @@ export function MessagesPage({ initialTargetUser }: MessagesPageProps) {
             mobileShowThread && activeConv ? 'hidden lg:flex' : 'flex'
           } ${
             showInfoPanel && activeConv ? 'lg:col-span-3' : 'lg:col-span-4'
-          } sm-chat-full-mobile lg:h-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#161A30] flex-col overflow-hidden shadow-xs`}
+          } sm-chat-full-mobile lg:h-full rounded-2xl sm-glass-card flex-col overflow-hidden`}
         >
           <div className="p-3 border-b border-slate-200 dark:border-slate-800 space-y-2">
             <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
@@ -694,7 +694,7 @@ export function MessagesPage({ initialTargetUser }: MessagesPageProps) {
             mobileShowThread && activeConv ? 'flex' : 'hidden lg:flex'
           } ${
             showInfoPanel && activeConv ? 'lg:col-span-6' : 'lg:col-span-8'
-          } sm-chat-full-mobile lg:h-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#161A30] flex-col overflow-hidden shadow-xs`}
+          } sm-chat-full-mobile lg:h-full rounded-2xl sm-glass-card flex-col overflow-hidden`}
         >
           {!activeConv ? (
             <div className="flex-1 flex items-center justify-center p-6">
@@ -957,7 +957,7 @@ export function MessagesPage({ initialTargetUser }: MessagesPageProps) {
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 8 }}
-                      className="sm-emoji-popover absolute bottom-16 start-2 sm:start-3 w-72 sm:w-80 p-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#1B2038] shadow-2xl z-30 space-y-2.5"
+                      className="sm-emoji-popover absolute bottom-16 start-2 sm:start-3 w-72 sm:w-80 p-3 rounded-2xl sm-glass-modal z-30 space-y-2.5"
                     >
                       <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-2 text-xs font-semibold">
                         <div className="flex gap-1.5">
@@ -1126,7 +1126,7 @@ export function MessagesPage({ initialTargetUser }: MessagesPageProps) {
 
         {/* Desktop Optional Conversation Information Panel */}
         {showInfoPanel && activeConv && (
-          <div className="hidden lg:flex lg:col-span-3 h-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#161A30] flex-col p-4 space-y-4 overflow-y-auto shadow-xs">
+          <div className="hidden lg:flex lg:col-span-3 h-full rounded-2xl sm-glass-card flex-col p-4 space-y-4 overflow-y-auto">
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
                 {t('messages.infoPanelTitle')}
@@ -1205,10 +1205,11 @@ export function MessagesPage({ initialTargetUser }: MessagesPageProps) {
             className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4"
           >
             <motion.div
-              initial={{ scale: 0.95, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.95, opacity: 0 }}
-              className="w-full max-w-md rounded-2xl bg-white dark:bg-[#161A30] border border-slate-200 dark:border-slate-800 p-6 space-y-4 shadow-2xl"
+              initial={{ scale: 0.94, opacity: 0, y: 12 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.96, opacity: 0, y: 8 }}
+              transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+              className="w-full max-w-md rounded-2xl sm-glass-modal p-6 space-y-4"
             >
               <h3 className="text-lg font-bold">{t('messages.newGroupBtn')}</h3>
               <form onSubmit={handleCreateGroup} className="space-y-4">

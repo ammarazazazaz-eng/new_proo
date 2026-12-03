@@ -18,7 +18,7 @@ import { useThemeAndI18n } from '../contexts/ThemeAndI18nContext';
 import { db, handleFirestoreError, OperationType } from '../lib/firebase';
 import { getLevelProgress } from '../lib/gamification';
 import { formatLocalizedDate, formatLocalizedNumber } from '../lib/i18n';
-import { AnimatedCounter, AnimatedEmptyState, MotionCard, SkeletonCard } from '../components/MotionPrimitives';
+import { AnimatedCounter, AnimatedEmptyState, MotionButton, MotionCard, MotionProgressBar, SkeletonCard } from '../components/MotionPrimitives';
 import { CalendarEvent, PageRoute, StudyGoal, StudyRoom } from '../types/studymate';
 
 interface DashboardPageProps {
@@ -109,26 +109,26 @@ export function DashboardPage({ onNavigate, onEnterRoom }: DashboardPageProps) {
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <button
+          <MotionButton
             onClick={() => onNavigate('ai')}
-            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#161A30] hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-xl sm-glass-card sm-glass-card-hover whitespace-nowrap"
           >
             <Sparkles className="w-4 h-4 text-[#725CFF]" />
             <span>{t('dashboard.openAiTutor')}</span>
-          </button>
-          <button
+          </MotionButton>
+          <MotionButton
             onClick={() => onNavigate('discover')}
-            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-xl bg-[#725CFF] text-white hover:bg-[#5e48eb] shadow-sm whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-xl bg-[#725CFF] text-white hover:bg-[#5e48eb] shadow-md shadow-[#725CFF]/25 whitespace-nowrap"
           >
             <Plus className="w-4 h-4" />
             <span>{t('dashboard.joinLiveRoom')}</span>
-          </button>
+          </MotionButton>
         </div>
       </div>
 
       {/* Key Metrics Row (Animated Counters + Tabular Numerals) */}
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <MotionCard delay={0.02} className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#161A30] space-y-2">
+        <MotionCard delay={0.02} interactive className="p-5 rounded-2xl sm-glass-card sm-glass-card-hover space-y-2">
           <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
             <span>{t('dashboard.studyHours')}</span>
             <Clock className="w-4 h-4 text-[#725CFF]" />
@@ -141,7 +141,7 @@ export function DashboardPage({ onNavigate, onEnterRoom }: DashboardPageProps) {
           </div>
         </MotionCard>
 
-        <MotionCard delay={0.06} className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#161A30] space-y-2">
+        <MotionCard delay={0.06} interactive className="p-5 rounded-2xl sm-glass-card sm-glass-card-hover space-y-2">
           <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
             <span>{t('dashboard.totalPoints')}</span>
             <Award className="w-4 h-4 text-[#FFB86B]" />
@@ -149,15 +149,13 @@ export function DashboardPage({ onNavigate, onEnterRoom }: DashboardPageProps) {
           <div className="text-2xl font-bold">
             <AnimatedCounter value={points} suffix={` ${t('common.pointsShort')}`} />
           </div>
-          <div className="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-            <div className="h-full bg-gradient-to-r from-[#725CFF] to-[#23C6B7]" style={{ width: `${levelStats.percent}%` }} />
-          </div>
+          <MotionProgressBar percent={levelStats.percent} className="w-full h-1.5 rounded-full bg-slate-200/70 dark:bg-slate-800/80 overflow-hidden" />
           <div className="text-xs text-slate-500 dark:text-slate-400">
             {t('dashboard.levelBadge', { level: levelStats.current.name })}
           </div>
         </MotionCard>
 
-        <MotionCard delay={0.1} className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#161A30] space-y-2">
+        <MotionCard delay={0.1} interactive className="p-5 rounded-2xl sm-glass-card sm-glass-card-hover space-y-2">
           <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
             <span>{t('dashboard.currentStreak')}</span>
             <Flame className="w-4 h-4 text-[#FF647C]" />
@@ -170,7 +168,7 @@ export function DashboardPage({ onNavigate, onEnterRoom }: DashboardPageProps) {
           </div>
         </MotionCard>
 
-        <MotionCard delay={0.14} className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#161A30] space-y-2">
+        <MotionCard delay={0.14} interactive className="p-5 rounded-2xl sm-glass-card sm-glass-card-hover space-y-2">
           <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
             <span>{t('dashboard.dailyTarget', { mins: dailyGoalMinutes })}</span>
             <Target className="w-4 h-4 text-[#23C6B7]" />
@@ -224,7 +222,7 @@ export function DashboardPage({ onNavigate, onEnterRoom }: DashboardPageProps) {
                   key={room.id}
                   interactive
                   delay={i * 0.04}
-                  className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#161A30] flex flex-col justify-between space-y-4"
+                  className="p-4 rounded-2xl sm-glass-card sm-glass-card-hover flex flex-col justify-between space-y-4"
                 >
                   <div className="space-y-1.5">
                     <div className="text-xs text-[#23C6B7] font-semibold">
@@ -235,17 +233,17 @@ export function DashboardPage({ onNavigate, onEnterRoom }: DashboardPageProps) {
                       {room.description || room.studyGoal || room.hostName}
                     </p>
                   </div>
-                  <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
+                  <div className="flex items-center justify-between pt-2 border-t border-slate-200/60 dark:border-white/10">
                     <span className="text-xs text-slate-500 dark:text-slate-400 inline-flex items-center gap-1 font-mono tabular-nums">
                       <Users className="w-3.5 h-3.5 text-[#725CFF]" />
                       {room.activeCount}/{room.capacity}
                     </span>
-                    <button
+                    <MotionButton
                       onClick={() => onEnterRoom(room.id)}
                       className="px-3.5 py-1.5 text-xs font-semibold rounded-xl bg-[#725CFF] text-white hover:bg-[#5e48eb]"
                     >
                       {t('dashboard.enterRoom')}
-                    </button>
+                    </MotionButton>
                   </div>
                 </MotionCard>
               ))}
@@ -255,7 +253,7 @@ export function DashboardPage({ onNavigate, onEnterRoom }: DashboardPageProps) {
 
         <div className="lg:col-span-5 space-y-6">
           {/* Study Goals */}
-          <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#161A30] space-y-4">
+          <MotionCard delay={0.08} className="p-5 rounded-2xl sm-glass-card space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-base font-bold">{t('dashboard.activeGoals')}</h3>
               <button
@@ -277,20 +275,19 @@ export function DashboardPage({ onNavigate, onEnterRoom }: DashboardPageProps) {
                         {g.completedMinutes}/{g.targetMinutes}{t('common.minutesShort')}
                       </span>
                     </div>
-                    <div className="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-                      <div
-                        className="h-full bg-[#2ECC91]"
-                        style={{ width: `${Math.min(100, Math.round((g.completedMinutes / Math.max(1, g.targetMinutes)) * 100))}%` }}
-                      />
-                    </div>
+                    <MotionProgressBar
+                      percent={Math.min(100, Math.round((g.completedMinutes / Math.max(1, g.targetMinutes)) * 100))}
+                      className="h-1.5 rounded-full bg-slate-200/70 dark:bg-slate-800/80 overflow-hidden"
+                      barClassName="h-full bg-[#2ECC91]"
+                    />
                   </div>
                 ))}
               </div>
             )}
-          </div>
+          </MotionCard>
 
           {/* Upcoming Calendar Sessions */}
-          <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#161A30] space-y-4">
+          <MotionCard delay={0.12} className="p-5 rounded-2xl sm-glass-card space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-base font-bold">{t('dashboard.upcomingEvents')}</h3>
               <button
@@ -317,7 +314,7 @@ export function DashboardPage({ onNavigate, onEnterRoom }: DashboardPageProps) {
                 ))}
               </div>
             )}
-          </div>
+          </MotionCard>
         </div>
       </div>
     </div>

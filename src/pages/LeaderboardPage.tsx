@@ -95,7 +95,7 @@ export function LeaderboardPage() {
           <p className="text-sm text-slate-500 dark:text-slate-400">{t('leaderboard.subtitle')}</p>
         </div>
 
-        <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#171B2E] text-xs font-medium cursor-pointer">
+        <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl sm-glass-card text-xs font-medium cursor-pointer">
           <EyeOff className="w-4 h-4 text-slate-500" />
           <input
             type="checkbox"
@@ -108,7 +108,7 @@ export function LeaderboardPage() {
 
       {/* Filters */}
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-[#171B2E] border border-slate-200 dark:border-slate-800">
+        <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl sm-glass-card">
           {[
             { id: 'global' as const, label: t('leaderboard.tabGlobal') },
             { id: 'country' as const, label: t('leaderboard.tabCountry') },
@@ -135,7 +135,7 @@ export function LeaderboardPage() {
             <select
               value={selectedCountry}
               onChange={(e) => setSelectedCountry(e.target.value)}
-              className="px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#171B2E]"
+              className="px-3 py-2 text-xs rounded-xl sm-glass-card"
             >
               <option value="all">{t('leaderboard.allCountries')}</option>
               {COUNTRIES.map((c) => (
@@ -149,7 +149,7 @@ export function LeaderboardPage() {
             <select
               value={selectedRegion}
               onChange={(e) => setSelectedRegion(e.target.value)}
-              className="px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#171B2E]"
+              className="px-3 py-2 text-xs rounded-xl sm-glass-card"
             >
               <option value="all">{t('leaderboard.allRegions')}</option>
               {REGIONAL_COMMUNITIES.map((rc) => (
@@ -162,7 +162,7 @@ export function LeaderboardPage() {
           <select
             value={metric}
             onChange={(e) => setMetric(e.target.value as typeof metric)}
-            className="px-3 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#171B2E]"
+            className="px-3 py-2 text-xs font-semibold rounded-xl sm-glass-card"
           >
             <option value="totalPoints">{t('leaderboard.metricPoints')}</option>
             <option value="totalHours">{t('leaderboard.metricHours')}</option>
@@ -180,10 +180,10 @@ export function LeaderboardPage() {
               key={student.uid}
               delay={idx * 0.06}
               interactive
-              className={`p-5 rounded-2xl border bg-white/95 dark:bg-[#171B2E]/95 flex flex-col items-center text-center space-y-3 ${
+              className={`p-5 rounded-2xl sm-glass-card sm-glass-card-hover flex flex-col items-center text-center space-y-3 ${
                 idx === 0
                   ? 'border-[#FFB86B] ring-1 ring-[#FFB86B]/30 shadow-md'
-                  : 'border-slate-200 dark:border-slate-800'
+                  : ''
               }`}
             >
               <div
@@ -233,7 +233,7 @@ export function LeaderboardPage() {
       {filtered.length === 0 ? (
         <AnimatedEmptyState title={t('leaderboard.empty')} icon={<Trophy className="w-6 h-6" />} />
       ) : (
-        <div className="sm-responsive-table-wrap rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#171B2E]/95 overflow-x-auto">
+        <div className="sm-responsive-table-wrap rounded-2xl sm-glass-card overflow-x-auto">
           <table className="w-full text-sm text-start">
             <thead className="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
               <tr>

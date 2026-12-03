@@ -75,13 +75,13 @@ export function AuthPages({ mode, onNavigate }: AuthPagesProps) {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#F6F7FF] dark:bg-[#101322] text-slate-900 dark:text-slate-100 flex flex-col">
+    <div className="relative min-h-screen bg-transparent text-slate-900 dark:text-slate-100 flex flex-col">
       <AnimatedBackground variant="auth" />
 
-      <header className="relative z-10 h-16 px-4 sm:px-6 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-[#171B2E]/85 backdrop-blur-md flex items-center justify-between">
+      <header className="relative z-10 h-16 px-4 sm:px-6 border-b sm-glass-chrome flex items-center justify-between">
         <button
           onClick={() => onNavigate('landing')}
-          className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-[#725CFF] transition-colors"
+          className="inline-flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-[#725CFF] transition-colors"
         >
           <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
           <span>{t('auth.backHome')}</span>
@@ -92,7 +92,7 @@ export function AuthPages({ mode, onNavigate }: AuthPagesProps) {
             aria-label={t('settings.languageLabel')}
             value={language}
             onChange={(e) => setLanguage(e.target.value as LanguageCode)}
-            className="px-2.5 py-1 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+            className="px-2.5 py-1 text-xs font-semibold rounded-xl border border-slate-300/70 dark:border-slate-700/80 bg-white/80 dark:bg-slate-900/70 backdrop-blur-md"
           >
             <option value="en">EN</option>
             <option value="ar">العربية</option>
@@ -106,7 +106,7 @@ export function AuthPages({ mode, onNavigate }: AuthPagesProps) {
       </header>
 
       <div className="relative z-10 flex-1 flex items-center justify-center p-4 sm:p-6">
-        <MotionCard className="w-full max-w-md bg-white/95 dark:bg-[#171B2E]/95 backdrop-blur-md border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
+        <MotionCard className="w-full max-w-md sm-glass-modal rounded-2xl p-6 sm:p-8 space-y-6">
           <div className="space-y-1.5">
             <h1 className="text-2xl font-bold tracking-tight">
               {resetMode

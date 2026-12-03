@@ -60,7 +60,7 @@ function StudyMateRouter() {
 
   if (!authReady) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center gap-3 bg-[#F6F7FF] dark:bg-[#101322] text-sm text-slate-600 dark:text-slate-300">
+      <div className="min-h-screen flex flex-col items-center justify-center gap-3 bg-[#EEF1FF] dark:bg-[#0B0E1D] text-sm text-slate-600 dark:text-slate-300">
         <div className="w-10 h-10 rounded-2xl border-2 border-[#725CFF] border-t-transparent animate-spin" />
         <span className="font-medium">{t('common.loadingWorkspace')}</span>
       </div>
@@ -69,9 +69,25 @@ function StudyMateRouter() {
 
   // Public routes
   if (!firebaseUser) {
-    if (route === 'signin') return <AuthPages mode="signin" onNavigate={setRoute} />;
-    if (route === 'signup') return <AuthPages mode="signup" onNavigate={setRoute} />;
-    return <LandingPage onNavigate={setRoute} />;
+    return (
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={route}
+          initial={reducedMotion ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={reducedMotion ? undefined : { opacity: 0 }}
+          transition={{ duration: 0.22, ease: 'easeOut' }}
+        >
+          {route === 'signin' ? (
+            <AuthPages mode="signin" onNavigate={setRoute} />
+          ) : route === 'signup' ? (
+            <AuthPages mode="signup" onNavigate={setRoute} />
+          ) : (
+            <LandingPage onNavigate={setRoute} />
+          )}
+        </motion.div>
+      </AnimatePresence>
+    );
   }
 
   const pageTitles: Record<PageRoute, string> = {

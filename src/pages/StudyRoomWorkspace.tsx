@@ -969,10 +969,10 @@ export function StudyRoomWorkspace({ roomId, onLeave }: StudyRoomWorkspaceProps)
           {/* Synchronized Pomodoro Ring */}
           <motion.div
             layout
-            className={`p-6 rounded-2xl border flex flex-col items-center space-y-5 transition-colors duration-500 ${
+            className={`p-6 rounded-2xl flex flex-col items-center space-y-5 transition-colors duration-500 sm-glass-card ${
               isFocusPhase
-                ? 'border-[#725CFF]/30 bg-white dark:bg-[#161A30]'
-                : 'border-[#23C6B7]/40 bg-emerald-50/40 dark:bg-[#13232A]'
+                ? 'border-[#725CFF]/35'
+                : 'border-[#23C6B7]/50 shadow-[0_12px_36px_-12px_rgba(35,198,183,0.28)]'
             }`}
           >
             <div className="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 dark:bg-[#101322] text-slate-600 dark:text-slate-300">
@@ -1118,7 +1118,7 @@ export function StudyRoomWorkspace({ roomId, onLeave }: StudyRoomWorkspaceProps)
           </motion.div>
 
           {/* WebRTC Media & Participant Controls */}
-          <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#161A30] space-y-4">
+          <div className="p-5 rounded-2xl sm-glass-card space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h3 className="text-sm font-bold">{t('roomWorkspace.participantsTitle', { count: members.length || 1 })}</h3>
               <div className="flex flex-wrap items-center gap-2">
@@ -1240,7 +1240,7 @@ export function StudyRoomWorkspace({ roomId, onLeave }: StudyRoomWorkspaceProps)
           <button
             type="button"
             onClick={() => setMobileChatOpen((v) => !v)}
-            className="lg:hidden sm-touch-target w-full flex items-center justify-between px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#161A30] text-xs font-semibold text-slate-700 dark:text-slate-200"
+            className="lg:hidden sm-touch-target w-full flex items-center justify-between px-4 py-3 rounded-2xl sm-glass-card text-xs font-semibold text-slate-700 dark:text-slate-200"
           >
             <span className="inline-flex items-center gap-2">
               <MessageSquare className="w-4 h-4 text-[#725CFF]" />
@@ -1254,7 +1254,7 @@ export function StudyRoomWorkspace({ roomId, onLeave }: StudyRoomWorkspaceProps)
         <div
           className={`${
             mobileChatOpen ? 'flex' : 'hidden lg:flex'
-          } sm-chat-workspace lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#161A30] flex-col min-h-[440px] h-[68dvh] lg:h-[670px] overflow-hidden`}
+          } sm-chat-workspace lg:col-span-5 rounded-2xl sm-glass-card flex-col min-h-[440px] h-[68dvh] lg:h-[670px] overflow-hidden`}
         >
           <div className="p-2 border-b border-slate-200 dark:border-slate-800 grid grid-cols-3 gap-1">
             {[
@@ -1285,7 +1285,13 @@ export function StudyRoomWorkspace({ roomId, onLeave }: StudyRoomWorkspaceProps)
                   </p>
                 ) : (
                   messages.map((m) => (
-                    <div key={m.id} className="space-y-1 text-sm">
+                    <motion.div
+                      key={m.id}
+                      initial={reducedMotion ? false : { opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.16 }}
+                      className="space-y-1 text-sm"
+                    >
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-xs font-semibold">{m.senderName}</span>
                         <div className="flex items-center gap-1.5 text-slate-400">
@@ -1339,7 +1345,7 @@ export function StudyRoomWorkspace({ roomId, onLeave }: StudyRoomWorkspaceProps)
                           );
                         })}
                       </div>
-                    </div>
+                    </motion.div>
                   ))
                 )}
               </div>
@@ -1504,10 +1510,11 @@ export function StudyRoomWorkspace({ roomId, onLeave }: StudyRoomWorkspaceProps)
             className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4"
           >
             <motion.div
-              initial={{ scale: 0.95, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.95, opacity: 0 }}
-              className="w-full max-w-md rounded-2xl bg-white dark:bg-[#161A30] border border-slate-200 dark:border-slate-800 p-6 space-y-4 shadow-2xl"
+              initial={{ scale: 0.94, opacity: 0, y: 12 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.96, opacity: 0, y: 8 }}
+              transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+              className="w-full max-w-md rounded-2xl sm-glass-modal p-6 space-y-4"
             >
               <div className="flex items-center justify-between">
                 <h3 className="text-lg font-bold">{t('roomWorkspace.editRoom')}</h3>

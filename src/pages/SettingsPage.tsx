@@ -82,7 +82,7 @@ export function SettingsPage() {
 
       <form onSubmit={handleSave} className="space-y-6">
         {/* Theme & Accessibility */}
-        <MotionCard className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#171B2E]/95 space-y-5">
+        <MotionCard className="p-6 rounded-2xl sm-glass-card space-y-5">
           <div className="flex items-center gap-2 font-bold text-base">
             <Moon className="w-4 h-4 text-[#725CFF]" />
             <span>{t('settings.appearanceHeading')}</span>
@@ -132,7 +132,7 @@ export function SettingsPage() {
         </MotionCard>
 
         {/* Language & Regional Date Format */}
-        <MotionCard delay={0.05} className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#171B2E]/95 space-y-5">
+        <MotionCard delay={0.05} className="p-6 rounded-2xl sm-glass-card space-y-5">
           <div className="flex items-center gap-2 font-bold text-base">
             <Globe className="w-4 h-4 text-[#725CFF]" />
             <span>{t('settings.languageRegionHeading')}</span>
@@ -179,7 +179,7 @@ export function SettingsPage() {
         </MotionCard>
 
         {/* Do Not Disturb & Daily Focus Target */}
-        <MotionCard delay={0.1} className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#171B2E]/95 space-y-4">
+        <MotionCard delay={0.1} className="p-6 rounded-2xl sm-glass-card space-y-4">
           <div className="flex items-center gap-2 font-bold text-base">
             <BellOff className="w-4 h-4 text-[#FFB86B]" />
             <span>{t('settings.studyHeading')}</span>
