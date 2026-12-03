@@ -18,6 +18,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { useRealtime } from '../contexts/RealtimeContext';
 import { useToast } from '../contexts/ToastContext';
 import { db, handleFirestoreError, OperationType } from '../lib/firebase';
+import { apiUrl, assetUrl } from '../lib/runtimeConfig';
 import { UserPublicProfile } from '../types/studymate';
 
 type CallStatus = 'idle' | 'calling' | 'connecting' | 'connected' | 'failed';
@@ -57,7 +58,7 @@ export function CallsPage() {
       const token = await getIdToken();
       if (!token) return;
       try {
-        const res = await fetch('/api/webrtc/ice-servers', {
+        const res = await fetch(apiUrl('/api/webrtc/ice-servers'), {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (res.ok) {
@@ -506,7 +507,7 @@ export function CallsPage() {
                     <div className="flex items-center gap-2.5 min-w-0">
                       <div className="relative shrink-0">
                         <img
-                          src={p.avatarUrl || '/src/assets/images/avatar_scholar_showcase_1796245667798.jpg'}
+                          src={p.avatarUrl || assetUrl('src/assets/images/avatar_scholar_showcase_1796245667798.jpg')}
                           alt={p.username}
                           referrerPolicy="no-referrer"
                           className="w-8 h-8 rounded-full object-cover"

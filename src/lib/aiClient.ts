@@ -1,4 +1,5 @@
 import { LanguageCode, SmartSessionPlan } from '../types/studymate';
+import { apiUrl } from './runtimeConfig';
 
 export type AiRequestPhase =
   | 'idle'
@@ -163,7 +164,7 @@ export async function callAiAssistantStream(options: {
       let partialText = '';
 
       try {
-        const res = await fetch('/api/ai/assistant/stream', {
+        const res = await fetch(apiUrl('/api/ai/assistant/stream'), {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -324,7 +325,7 @@ export async function callSmartSession(options: {
       const timerId = window.setTimeout(() => attemptController.abort(), timeoutMs);
 
       try {
-        const res = await fetch('/api/ai/smart-session', {
+        const res = await fetch(apiUrl('/api/ai/smart-session'), {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',

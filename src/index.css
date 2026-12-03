@@ -3,18 +3,43 @@
 
 @layer base {
   :root {
+    /* Centralized Color System */
     --sm-primary: #725CFF;
+    --sm-primary-hover: #5e48eb;
     --sm-secondary: #23C6B7;
     --sm-accent: #FFB86B;
     --sm-bg-light: #F6F7FF;
     --sm-bg-dark: #101322;
+    --sm-surface-light: #FFFFFF;
+    --sm-surface-dark: #161A30;
+    --sm-border-light: rgba(15, 23, 42, 0.08);
+    --sm-border-dark: rgba(148, 163, 184, 0.14);
     --sm-success: #2ECC91;
     --sm-warning: #FFB547;
     --sm-danger: #FF647C;
+    --sm-gradient-brand: linear-gradient(135deg, #725CFF 0%, #23C6B7 100%);
 
+    /* Centralized Typography, Spacing, Radius & Shadow Tokens */
     --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     --font-display: 'Inter', system-ui, sans-serif;
     --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --sm-space-xs: 0.5rem;
+    --sm-space-sm: 0.75rem;
+    --sm-space-md: 1rem;
+    --sm-space-lg: 1.5rem;
+    --sm-space-xl: 2rem;
+
+    --sm-radius-md: 0.75rem;
+    --sm-radius-lg: 1rem;
+    --sm-radius-xl: 1.25rem;
+
+    --sm-shadow-sm: 0 1px 2px rgba(16, 19, 34, 0.05);
+    --sm-shadow-md: 0 10px 30px -10px rgba(114, 92, 255, 0.14);
+
+    --sm-page-pad-inline: 1rem;
+    --sm-page-pad-block: 1.25rem;
+    --sm-container-max: 1440px;
   }
 
   html[dir="rtl"],
@@ -27,6 +52,15 @@
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     background-color: var(--sm-bg-light);
+    max-width: 100%;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+    text-align: start;
   }
 
   html.dark {
@@ -121,4 +155,161 @@
   animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
   scroll-behavior: auto !important;
+}
+
+/* ==========================================================================
+   Organized Mobile-First Media Query Architecture
+   Breakpoints:
+     - Small & Standard Mobile: <= 480px (360px - 480px)
+     - Large Mobile & Portrait Tablet: 481px - 768px
+     - Tablet Landscape & Laptop: 769px - 1024px
+     - Desktop: >= 1025px (1200px, 1366px, 1440px, 1920px+)
+   ========================================================================== */
+
+.sm-main-shell {
+  padding-inline: var(--sm-page-pad-inline);
+  padding-block-start: var(--sm-page-pad-block);
+  padding-block-end: calc(5rem + env(safe-area-inset-bottom, 0px));
+  max-width: var(--sm-container-max);
+  margin-inline: auto;
+  width: 100%;
+  min-width: 0;
+}
+
+.sm-mobile-bottom-nav {
+  height: calc(3.6rem + env(safe-area-inset-bottom, 0px));
+  padding-block-end: env(safe-area-inset-bottom, 0px);
+  padding-inline: 0.5rem;
+}
+
+.sm-responsive-table-wrap {
+  -webkit-overflow-scrolling: touch;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+/* Small & Standard Mobile (360px .. 480px) */
+@media (max-width: 480px) {
+  :root {
+    --sm-page-pad-inline: 0.75rem;
+    --sm-page-pad-block: 0.875rem;
+  }
+
+  /* Prevent iOS Safari auto-zoom on inputs and controls */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  h1 {
+    font-size: clamp(1.35rem, 6vw, 1.75rem);
+  }
+
+  h2 {
+    font-size: clamp(1.125rem, 5vw, 1.4rem);
+  }
+
+  .sm-chat-full-mobile {
+    height: calc(100dvh - 8.75rem - env(safe-area-inset-bottom, 0px));
+    min-height: 420px;
+  }
+
+  .sm-emoji-popover {
+    width: calc(100vw - 2rem);
+    max-width: 310px;
+  }
+}
+
+/* Large Mobile & Portrait Tablet (481px .. 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+  :root {
+    --sm-page-pad-inline: 1.25rem;
+    --sm-page-pad-block: 1.25rem;
+  }
+
+  .sm-chat-full-mobile {
+    height: calc(100dvh - 9.25rem - env(safe-area-inset-bottom, 0px));
+    min-height: 480px;
+  }
+}
+
+/* Tablet Landscape & Laptop (769px .. 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  :root {
+    --sm-page-pad-inline: 1.5rem;
+    --sm-page-pad-block: 1.5rem;
+  }
+
+  .sm-main-shell {
+    padding-block-end: 2rem;
+  }
+}
+
+/* Desktop & Large Desktop (>= 1025px) */
+@media (min-width: 1025px) {
+  :root {
+    --sm-page-pad-inline: 2rem;
+    --sm-page-pad-block: 1.75rem;
+  }
+
+  .sm-main-shell {
+    padding-block-end: 2rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --sm-container-max: 1520px;
+  }
+}
+
+/* Short landscape viewports (phones rotated horizontally) */
+@media (max-height: 540px) and (orientation: landscape) {
+  .sm-chat-workspace,
+  .sm-messages-grid,
+  .sm-chat-full-mobile {
+    min-height: 340px !important;
+    height: auto !important;
+  }
+}
+
+/* Coarse touch pointers (phones/tablets): accessible 44x44 tap targets */
+@media (pointer: coarse) {
+  .sm-touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* High-contrast accessibility preference */
+@media (prefers-contrast: more) {
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--sm-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Print media query */
+@media print {
+  aside,
+  header,
+  .sm-mobile-bottom-nav,
+  [aria-hidden="true"] {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .sm-main-shell {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
 }

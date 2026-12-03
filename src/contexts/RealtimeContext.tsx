@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { useAuth } from './AuthContext';
+import { wsUrl } from '../lib/runtimeConfig';
 
 export interface WsRoomTimer {
   mode: 'focus' | 'shortBreak' | 'longBreak' | 'custom';
@@ -74,8 +75,7 @@ export function RealtimeProvider({ children }: { children: React.ReactNode }) {
 
     const connect = async () => {
       if (cancelled) return;
-      const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-      const ws = new WebSocket(`${protocol}//${window.location.host}/ws`);
+      const ws = new WebSocket(wsUrl('/ws'));
       wsRef.current = ws;
 
       ws.onopen = async () => {

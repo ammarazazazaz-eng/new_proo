@@ -83,6 +83,8 @@ export const fr = {
     openMenu: 'Ouvrir le menu',
     closeMenu: 'Fermer le menu',
     toggleTheme: 'Changer le thème',
+    collapseSidebar: 'Réduire la barre latérale',
+    expandSidebar: 'Développer la barre latérale',
   },
   landing: {
     badge: 'Réseau Mondial d’Étude Collaborative',
@@ -274,6 +276,8 @@ export const fr = {
     sessionInProgress: 'Continuez ! Le serveur vérifie la durée réelle avant de créditer les XP.',
     focusBanner: 'Mode Focus — Concentration Maximale',
     breakBanner: 'Mode Pause — Hydratez-vous et relâchez la pression',
+    showChat: 'Afficher chat et ressources',
+    hideChat: 'Masquer chat et ressources',
   },
   ai: {
     title: 'Tuteur IA & 12 Outils d’Apprentissage',
@@ -388,6 +392,12 @@ export const fr = {
     selectMembers: 'Sélectionnez au moins 1 ami',
     createGroup: 'Créer le groupe',
     sending: 'Envoi...',
+    backToList: 'Conversations',
+    infoPanelTitle: 'Détails de la discussion',
+    participantsCount: '{{count}} participants',
+    totalMessages: '{{count}} messages',
+    groupChatBadge: 'Discussion de groupe',
+    directChatBadge: 'Message direct',
     unreadCount: '{{count}} nouveau(x)',
   },
   calls: {

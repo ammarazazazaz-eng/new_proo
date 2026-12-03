@@ -17,6 +17,7 @@ import { useRealtime } from '../contexts/RealtimeContext';
 import { useToast } from '../contexts/ToastContext';
 import { db, handleFirestoreError, makeSafeId, OperationType } from '../lib/firebase';
 import { COUNTRIES, getCountryFlag, REGIONAL_COMMUNITIES } from '../lib/i18n';
+import { assetUrl } from '../lib/runtimeConfig';
 import { AnimatedEmptyState, MotionButton, MotionCard } from '../components/MotionPrimitives';
 import { FriendRequest, PageRoute, UserPublicProfile } from '../types/studymate';
 
@@ -226,7 +227,7 @@ export function FriendsPage({ onStartChatWith }: FriendsPageProps) {
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <img
-                      src={req.fromAvatar || '/src/assets/images/avatar_scholar_showcase_1796245667798.jpg'}
+                      src={req.fromAvatar || assetUrl('src/assets/images/avatar_scholar_showcase_1796245667798.jpg')}
                       alt={req.fromName}
                       referrerPolicy="no-referrer"
                       className="w-9 h-9 rounded-full object-cover shrink-0"
@@ -276,7 +277,7 @@ export function FriendsPage({ onStartChatWith }: FriendsPageProps) {
                     <div className="flex items-center gap-2.5 min-w-0">
                       <div className="relative shrink-0">
                         <img
-                          src={f.avatarUrl || '/src/assets/images/avatar_scholar_showcase_1796245667798.jpg'}
+                          src={f.avatarUrl || assetUrl('src/assets/images/avatar_scholar_showcase_1796245667798.jpg')}
                           alt={f.username}
                           referrerPolicy="no-referrer"
                           className="w-9 h-9 rounded-full object-cover"
@@ -410,7 +411,7 @@ export function FriendsPage({ onStartChatWith }: FriendsPageProps) {
                     <div className="flex items-center gap-3">
                       <div className="relative shrink-0">
                         <img
-                          src={u.avatarUrl || '/src/assets/images/avatar_scholar_showcase_1796245667798.jpg'}
+                          src={u.avatarUrl || assetUrl('src/assets/images/avatar_scholar_showcase_1796245667798.jpg')}
                           alt={u.username}
                           referrerPolicy="no-referrer"
                           className="w-11 h-11 rounded-full object-cover"

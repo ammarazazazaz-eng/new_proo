@@ -31,6 +31,7 @@ import {
   testConnection,
 } from '../lib/firebase';
 import { AppNotification, UserPrivateSettings, UserPublicProfile } from '../types/studymate';
+import { assetUrl } from '../lib/runtimeConfig';
 import { useThemeAndI18n } from './ThemeAndI18nContext';
 
 function toMillis(val: unknown): number {
@@ -90,7 +91,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         const initialProfile: Record<string, unknown> = {
           uid: user.uid,
           username: cleanName.length >= 2 ? cleanName : 'Scholar',
-          avatarUrl: (user.photoURL || '/src/assets/images/avatar_scholar_showcase_1796245667798.jpg').slice(0, 500),
+          avatarUrl: (user.photoURL || assetUrl('src/assets/images/avatar_scholar_showcase_1796245667798.jpg')).slice(0, 500),
           country: 'International',
           region: 'Global',
           city: '',

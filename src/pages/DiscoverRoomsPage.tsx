@@ -16,6 +16,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { useToast } from '../contexts/ToastContext';
 import { db, handleFirestoreError, makeSafeId, OperationType } from '../lib/firebase';
 import { COUNTRIES, getCountryFlag } from '../lib/i18n';
+import { assetUrl } from '../lib/runtimeConfig';
 import { AnimatedEmptyState, MotionCard, SkeletonCard } from '../components/MotionPrimitives';
 import { RoomType, StudyRoom } from '../types/studymate';
 
@@ -29,9 +30,9 @@ const ROOM_TYPES: RoomType[] = [
 ];
 
 const ROOM_COVERS = [
-  '/src/assets/images/room_silent_library_1796245667657.jpg',
-  '/src/assets/images/room_coding_lab_1796245666863.jpg',
-  '/src/assets/images/room_exam_prep_1796245667609.jpg',
+  assetUrl('src/assets/images/room_silent_library_1796245667657.jpg'),
+  assetUrl('src/assets/images/room_coding_lab_1796245666863.jpg'),
+  assetUrl('src/assets/images/room_exam_prep_1796245667609.jpg'),
 ];
 
 interface DiscoverRoomsPageProps {
@@ -390,7 +391,7 @@ export function DiscoverRoomsPage({ onEnterRoom }: DiscoverRoomsPageProps) {
                   />
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="space-y-1">
                     <label className="text-xs font-medium">{t('rooms.subject')}</label>
                     <input
@@ -419,7 +420,7 @@ export function DiscoverRoomsPage({ onEnterRoom }: DiscoverRoomsPageProps) {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div className="space-y-1">
                     <label className="text-xs font-medium">{t('rooms.privacy')}</label>
                     <select

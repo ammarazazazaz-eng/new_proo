@@ -83,6 +83,8 @@ export const en = {
     openMenu: 'Open navigation menu',
     closeMenu: 'Close menu',
     toggleTheme: 'Toggle color theme',
+    collapseSidebar: 'Collapse sidebar',
+    expandSidebar: 'Expand sidebar',
   },
   landing: {
     badge: 'Global Collaborative Study Network',
@@ -274,6 +276,8 @@ export const en = {
     sessionInProgress: 'Keep studying! Server verifies elapsed focus time before claiming XP.',
     focusBanner: 'Focus Mode Active — Deep Concentration',
     breakBanner: 'Break Mode — Stretch, hydrate & recharge',
+    showChat: 'Show Room Chat & Resources',
+    hideChat: 'Hide Room Chat & Resources',
   },
   ai: {
     title: 'AI Study Tutor & 12 Learning Tools',
@@ -388,6 +392,12 @@ export const en = {
     selectMembers: 'Select participants (at least 1 friend)',
     createGroup: 'Create Group Chat',
     sending: 'Sending...',
+    backToList: 'Conversations',
+    infoPanelTitle: 'Conversation Details',
+    participantsCount: '{{count}} participants',
+    totalMessages: '{{count}} messages',
+    groupChatBadge: 'Group Study Thread',
+    directChatBadge: 'Direct Message',
     unreadCount: '{{count}} new',
   },
   calls: {

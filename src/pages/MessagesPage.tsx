@@ -2,10 +2,12 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import {
+  ArrowLeft,
   CheckCheck,
   Edit2,
   Film,
   Image as ImageIcon,
+  Info,
   Mic,
   Paperclip,
   Plus,
@@ -33,6 +35,7 @@ import {
 import { useAuth } from '../contexts/AuthContext';
 import { useRealtime } from '../contexts/RealtimeContext';
 import { useThemeAndI18n } from '../contexts/ThemeAndI18nContext';
+import { assetUrl } from '../lib/runtimeConfig';
 import { useToast } from '../contexts/ToastContext';
 import { db, handleFirestoreError, makeSafeId, OperationType } from '../lib/firebase';
 import { formatLocalizedDate } from '../lib/i18n';
@@ -137,6 +140,8 @@ export function MessagesPage({ initialTargetUser }: MessagesPageProps) {
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [convsLoaded, setConvsLoaded] = useState(false);
   const [selectedConvId, setSelectedConvId] = useState<string | null>(null);
+  const [mobileShowThread, setMobileShowThread] = useState(false);
+  const [showInfoPanel, setShowInfoPanel] = useState(false);
   const [messages, setMessages] = useState<DirectMessage[]>([]);
   const [optimisticMsgs, setOptimisticMsgs] = useState<DirectMessage[]>([]);
   const [visibleLimit, setVisibleLimit] = useState(35);
@@ -208,6 +213,7 @@ export function MessagesPage({ initialTargetUser }: MessagesPageProps) {
     );
     if (existing) {
       setSelectedConvId(existing.id);
+      setMobileShowThread(true);
       return;
     }
 
@@ -227,6 +233,7 @@ export function MessagesPage({ initialTargetUser }: MessagesPageProps) {
         });
       }
       setSelectedConvId(dmId);
+      setMobileShowThread(true);
     } catch {
       showToast(t('common.errorGeneric'), 'error');
     }
@@ -555,9 +562,15 @@ export function MessagesPage({ initialTargetUser }: MessagesPageProps) {
         </button>
       </div>
 
-      <div className="grid lg:grid-cols-12 gap-5 h-[660px]">
-        {/* Left: Conversation List + Quick Start DM */}
-        <div className="lg:col-span-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#161A30] flex flex-col overflow-hidden shadow-xs">
+      <div className="sm-messages-grid grid lg:grid-cols-12 gap-5 lg:h-[660px]">
+        {/* Left: Conversation List + Quick Start DM (Shown first on mobile unless thread opened) */}
+        <div
+          className={`${
+            mobileShowThread && activeConv ? 'hidden lg:flex' : 'flex'
+          } ${
+            showInfoPanel && activeConv ? 'lg:col-span-3' : 'lg:col-span-4'
+          } sm-chat-full-mobile lg:h-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#161A30] flex-col overflow-hidden shadow-xs`}
+        >
           <div className="p-3 border-b border-slate-200 dark:border-slate-800 space-y-2">
             <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
               <span>{t('messages.conversations')} ({conversations.length})</span>
@@ -589,8 +602,11 @@ export function MessagesPage({ initialTargetUser }: MessagesPageProps) {
                 return (
                   <button
                     key={c.id}
-                    onClick={() => setSelectedConvId(c.id)}
-                    className={`w-full p-3.5 text-start transition-colors flex items-center gap-3 ${
+                    onClick={() => {
+                      setSelectedConvId(c.id);
+                      setMobileShowThread(true);
+                    }}
+                    className={`w-full p-3.5 text-start transition-colors flex items-center gap-3 sm-touch-target ${
                       selectedConvId === c.id
                         ? 'bg-[#725CFF]/10 dark:bg-[#725CFF]/20'
                         : 'hover:bg-slate-50 dark:hover:bg-slate-800/50'
@@ -604,7 +620,7 @@ export function MessagesPage({ initialTargetUser }: MessagesPageProps) {
                       ) : (
                         <>
                           <img
-                            src={other?.avatarUrl || '/src/assets/images/avatar_scholar_showcase_1796245667798.jpg'}
+                            src={other?.avatarUrl || assetUrl('src/assets/images/avatar_scholar_showcase_1796245667798.jpg')}
                             alt={getConversationLabel(c)}
                             referrerPolicy="no-referrer"
                             className="w-9 h-9 rounded-xl object-cover"
@@ -650,7 +666,7 @@ export function MessagesPage({ initialTargetUser }: MessagesPageProps) {
                         <span className="flex items-center gap-2 min-w-0">
                           <span className="relative shrink-0">
                             <img
-                              src={u.avatarUrl || '/src/assets/images/avatar_scholar_showcase_1796245667798.jpg'}
+                              src={u.avatarUrl || assetUrl('src/assets/images/avatar_scholar_showcase_1796245667798.jpg')}
                               alt={u.username}
                               referrerPolicy="no-referrer"
                               className="w-6 h-6 rounded-full object-cover"
@@ -672,8 +688,14 @@ export function MessagesPage({ initialTargetUser }: MessagesPageProps) {
           </div>
         </div>
 
-        {/* Right: Active Thread */}
-        <div className="lg:col-span-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#161A30] flex flex-col overflow-hidden shadow-xs">
+        {/* Right: Active Thread (Full-screen viewport on mobile with Back button) */}
+        <div
+          className={`${
+            mobileShowThread && activeConv ? 'flex' : 'hidden lg:flex'
+          } ${
+            showInfoPanel && activeConv ? 'lg:col-span-6' : 'lg:col-span-8'
+          } sm-chat-full-mobile lg:h-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#161A30] flex-col overflow-hidden shadow-xs`}
+        >
           {!activeConv ? (
             <div className="flex-1 flex items-center justify-center p-6">
               <AnimatedEmptyState
@@ -684,12 +706,21 @@ export function MessagesPage({ initialTargetUser }: MessagesPageProps) {
             </div>
           ) : (
             <>
-              <div className="p-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5 min-w-0">
+              <div className="p-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 shrink-0">
+                <div className="flex items-center gap-2 min-w-0">
+                  <button
+                    type="button"
+                    onClick={() => setMobileShowThread(false)}
+                    className="lg:hidden sm-touch-target p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center shrink-0"
+                    aria-label={t('messages.backToList')}
+                    title={t('messages.backToList')}
+                  >
+                    <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
+                  </button>
                   <div className="font-semibold text-sm truncate">{getConversationLabel(activeConv)}</div>
                   {activeConv.type === 'direct' && (
                     <span
-                      className={`text-[11px] font-medium px-2 py-0.5 rounded-full ${
+                      className={`text-[11px] font-medium px-2 py-0.5 rounded-full shrink-0 ${
                         isUserOnline(getOtherParticipant(activeConv)?.uid, getOtherParticipant(activeConv)?.onlineStatus)
                           ? 'bg-[#2ECC91]/15 text-[#2ECC91]'
                           : 'bg-slate-100 dark:bg-slate-800 text-slate-500'
@@ -701,15 +732,30 @@ export function MessagesPage({ initialTargetUser }: MessagesPageProps) {
                     </span>
                   )}
                 </div>
-                <div className="relative w-48">
-                  <Search className="w-3.5 h-3.5 text-slate-400 absolute start-2.5 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="text"
-                    value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)}
-                    placeholder={t('common.search')}
-                    className="w-full ps-8 pe-2 py-1 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#101322]"
-                  />
+                <div className="flex items-center gap-2 shrink-0">
+                  <div className="relative w-28 sm:w-44">
+                    <Search className="w-3.5 h-3.5 text-slate-400 absolute start-2.5 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="text"
+                      value={searchTerm}
+                      onChange={(e) => setSearchTerm(e.target.value)}
+                      placeholder={t('common.search')}
+                      className="w-full ps-8 pe-2 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#101322]"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowInfoPanel((v) => !v)}
+                    aria-label={t('messages.infoPanelTitle')}
+                    title={t('messages.infoPanelTitle')}
+                    className={`hidden lg:flex items-center justify-center p-2 rounded-xl border transition-colors ${
+                      showInfoPanel
+                        ? 'border-[#725CFF] bg-[#725CFF]/15 text-[#725CFF]'
+                        : 'border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800'
+                    }`}
+                  >
+                    <Info className="w-4 h-4" />
+                  </button>
                 </div>
               </div>
 
@@ -911,7 +957,7 @@ export function MessagesPage({ initialTargetUser }: MessagesPageProps) {
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 8 }}
-                      className="absolute bottom-16 start-3 w-72 sm:w-80 p-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#1B2038] shadow-2xl z-30 space-y-2.5"
+                      className="sm-emoji-popover absolute bottom-16 start-2 sm:start-3 w-72 sm:w-80 p-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#1B2038] shadow-2xl z-30 space-y-2.5"
                     >
                       <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-2 text-xs font-semibold">
                         <div className="flex gap-1.5">
@@ -1005,11 +1051,11 @@ export function MessagesPage({ initialTargetUser }: MessagesPageProps) {
                   )}
                 </AnimatePresence>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5 sm:gap-2">
                   <button
                     type="button"
                     onClick={() => setShowPicker((v) => !v)}
-                    className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    className="sm-touch-target p-2 sm:p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center shrink-0"
                     aria-label={t('messages.emojiAndGifs')}
                     title={t('messages.emojiAndGifs')}
                   >
@@ -1018,7 +1064,7 @@ export function MessagesPage({ initialTargetUser }: MessagesPageProps) {
 
                   <label
                     title={t('messages.attachMedia')}
-                    className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                    className="sm-touch-target p-2 sm:p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer flex items-center justify-center shrink-0"
                   >
                     <Paperclip className="w-4 h-4 text-[#23C6B7]" />
                     <input
@@ -1033,7 +1079,7 @@ export function MessagesPage({ initialTargetUser }: MessagesPageProps) {
                     type="button"
                     onClick={toggleVoiceRecording}
                     title={recording ? t('messages.stopRecording', { sec: recordingSec }) : t('messages.recordVoice')}
-                    className={`p-2.5 rounded-xl border transition-colors flex items-center gap-1 text-xs font-semibold ${
+                    className={`sm-touch-target p-2 sm:p-2.5 rounded-xl border transition-colors flex items-center justify-center gap-1 text-xs font-semibold shrink-0 ${
                       recording
                         ? 'bg-[#FF647C] text-white border-[#FF647C] animate-pulse'
                         : 'border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -1061,13 +1107,13 @@ export function MessagesPage({ initialTargetUser }: MessagesPageProps) {
                         });
                     }}
                     placeholder={editingMsg ? t('common.edit') : t('messages.typeMessage')}
-                    className="flex-1 px-3.5 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#101322]"
+                    className="flex-1 min-w-0 px-3 sm:px-3.5 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#101322]"
                   />
 
                   <button
                     type="submit"
                     disabled={sending}
-                    className="p-2.5 rounded-xl bg-[#725CFF] text-white hover:bg-[#5e48eb] disabled:opacity-50"
+                    className="sm-touch-target p-2 sm:p-2.5 rounded-xl bg-[#725CFF] text-white hover:bg-[#5e48eb] disabled:opacity-50 flex items-center justify-center shrink-0"
                     aria-label={t('common.send')}
                   >
                     <Send className="w-4 h-4 rtl:rotate-180" />
@@ -1077,6 +1123,76 @@ export function MessagesPage({ initialTargetUser }: MessagesPageProps) {
             </>
           )}
         </div>
+
+        {/* Desktop Optional Conversation Information Panel */}
+        {showInfoPanel && activeConv && (
+          <div className="hidden lg:flex lg:col-span-3 h-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#161A30] flex-col p-4 space-y-4 overflow-y-auto shadow-xs">
+            <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                {t('messages.infoPanelTitle')}
+              </span>
+              <button
+                type="button"
+                onClick={() => setShowInfoPanel(false)}
+                className="p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {activeConv.type === 'direct' ? (
+              (() => {
+                const peer = getOtherParticipant(activeConv);
+                return (
+                  <div className="space-y-3 text-center pt-2">
+                    <img
+                      src={peer?.avatarUrl || assetUrl('src/assets/images/avatar_scholar_showcase_1796245667798.jpg')}
+                      alt={getConversationLabel(activeConv)}
+                      referrerPolicy="no-referrer"
+                      className="w-16 h-16 rounded-2xl object-cover mx-auto ring-2 ring-[#725CFF]/25"
+                    />
+                    <div>
+                      <div className="font-bold text-sm">{getConversationLabel(activeConv)}</div>
+                      <div className="text-xs text-slate-500 dark:text-slate-400">
+                        {t('messages.directChatBadge')}
+                      </div>
+                    </div>
+                    {peer?.university && (
+                      <div className="text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-[#101322] p-2.5 rounded-xl">
+                        {peer.university} · {peer.fieldOfStudy}
+                      </div>
+                    )}
+                    {peer?.studyGoals && (
+                      <div className="text-xs text-slate-500 dark:text-slate-400 text-start bg-slate-50 dark:bg-[#101322] p-2.5 rounded-xl">
+                        {peer.studyGoals}
+                      </div>
+                    )}
+                  </div>
+                );
+              })()
+            ) : (
+              <div className="space-y-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#725CFF] to-[#23C6B7] text-white flex items-center justify-center shrink-0">
+                    <Users className="w-5 h-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="font-bold text-sm truncate">{getConversationLabel(activeConv)}</div>
+                    <div className="text-xs text-slate-500">{t('messages.groupChatBadge')}</div>
+                  </div>
+                </div>
+                <div className="text-xs text-slate-500 font-mono tabular-nums">
+                  {t('messages.participantsCount', { count: activeConv.participantIds.length })} ·{' '}
+                  {t('messages.totalMessages', { count: messages.length })}
+                </div>
+              </div>
+            )}
+
+            <div className="pt-2 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500 font-mono tabular-nums">
+              {t('messages.totalMessages', { count: messages.length })}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* New Group Chat Modal */}

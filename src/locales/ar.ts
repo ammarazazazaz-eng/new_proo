@@ -83,6 +83,8 @@ export const ar = {
     openMenu: 'فتح قائمة التنقل',
     closeMenu: 'إغلاق القائمة',
     toggleTheme: 'تبديل المظهر الفاتح/الداكن',
+    collapseSidebar: 'طي القائمة الجانبية',
+    expandSidebar: 'توسيع القائمة الجانبية',
   },
   landing: {
     badge: 'شبكة التعلم التعاوني العالمية',
@@ -274,6 +276,8 @@ export const ar = {
     sessionInProgress: 'واصل الدراسة! يتحقق الخادم من الوقت الفعلي المنقضي قبل منح النقاط.',
     focusBanner: 'وضع التركيز مفعّل — انغماس كامل',
     breakBanner: 'وضع الاستراحة — تنفّس، اشرب الماء، واستعد للجولة التالية',
+    showChat: 'إظهار الدردشة والمصادر',
+    hideChat: 'إخفاء الدردشة والمصادر',
   },
   ai: {
     title: 'المعلم الذكي و 12 أداة تعلم بالذكاء الاصطناعي',
@@ -388,6 +392,12 @@ export const ar = {
     selectMembers: 'اختر أعضاء المجموعة (صديق واحد على الأقل)',
     createGroup: 'إنشاء المجموعة',
     sending: 'جارٍ الإرسال...',
+    backToList: 'المحادثات',
+    infoPanelTitle: 'تفاصيل المحادثة',
+    participantsCount: '{{count}} مشاركين',
+    totalMessages: '{{count}} رسالة',
+    groupChatBadge: 'مجموعة دراسة',
+    directChatBadge: 'رسالة مباشرة',
     unreadCount: '{{count}} جديد',
   },
   calls: {

@@ -185,7 +185,7 @@ export function CalendarPage() {
               placeholder={t('calendar.subject')}
               className="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950"
             />
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1">
                 <label className="text-xs font-medium">{t('calendar.startTime')}</label>
                 <input

@@ -263,7 +263,7 @@ export function AnalyticsPage() {
       </div>
 
       {/* Verified Session History */}
-      <MotionCard delay={0.15} className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#171B2E]/95 overflow-x-auto">
+      <MotionCard delay={0.15} className="sm-responsive-table-wrap rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#171B2E]/95 overflow-x-auto">
         <div className="p-4 border-b border-slate-200 dark:border-slate-800 font-bold text-sm">
           {t('analytics.recentSessions')}
         </div>

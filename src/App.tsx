@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { RealtimeProvider } from './contexts/RealtimeContext';
@@ -150,17 +150,26 @@ function StudyMateRouter() {
   );
 }
 
+function AppWithMotionConfig() {
+  const { reducedMotion } = useThemeAndI18n();
+  return (
+    <MotionConfig reducedMotion={reducedMotion ? 'always' : 'user'}>
+      <ToastProvider>
+        <AuthProvider>
+          <RealtimeProvider>
+            <StudyMateRouter />
+          </RealtimeProvider>
+        </AuthProvider>
+      </ToastProvider>
+    </MotionConfig>
+  );
+}
+
 export default function App() {
   return (
     <ErrorBoundary>
       <ThemeAndI18nProvider>
-        <ToastProvider>
-          <AuthProvider>
-            <RealtimeProvider>
-              <StudyMateRouter />
-            </RealtimeProvider>
-          </AuthProvider>
-        </ToastProvider>
+        <AppWithMotionConfig />
       </ThemeAndI18nProvider>
     </ErrorBoundary>
   );

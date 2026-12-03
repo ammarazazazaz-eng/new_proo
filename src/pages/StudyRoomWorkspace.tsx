@@ -9,6 +9,7 @@ import {
   Edit2,
   FileText,
   Link as LinkIcon,
+  MessageSquare,
   Mic,
   MicOff,
   MonitorUp,
@@ -43,6 +44,7 @@ import { useRealtime } from '../contexts/RealtimeContext';
 import { useThemeAndI18n } from '../contexts/ThemeAndI18nContext';
 import { useToast } from '../contexts/ToastContext';
 import { db, handleFirestoreError, makeSafeId, OperationType } from '../lib/firebase';
+import { apiUrl, assetUrl } from '../lib/runtimeConfig';
 import { triggerCelebrationConfetti } from '../components/MotionPrimitives';
 import {
   RoomMember,
@@ -87,6 +89,7 @@ export function StudyRoomWorkspace({ roomId, onLeave }: StudyRoomWorkspaceProps)
   const [messages, setMessages] = useState<RoomMessage[]>([]);
   const [resources, setResources] = useState<RoomResource[]>([]);
   const [activeTab, setActiveTab] = useState<'chat' | 'resources' | 'leaderboard'>('chat');
+  const [mobileChatOpen, setMobileChatOpen] = useState<boolean>(true);
   const [copiedInvite, setCopiedInvite] = useState(false);
 
   // Room Settings Modal (Host only)
@@ -154,7 +157,7 @@ export function StudyRoomWorkspace({ roomId, onLeave }: StudyRoomWorkspaceProps)
       const token = await getIdToken();
       if (!token) return;
       try {
-        const res = await fetch('/api/webrtc/ice-servers', {
+        const res = await fetch(apiUrl('/api/webrtc/ice-servers'), {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (res.ok && active) {
@@ -471,7 +474,7 @@ export function StudyRoomWorkspace({ roomId, onLeave }: StudyRoomWorkspaceProps)
     if ((timerMode === 'focus' || timerMode === 'custom') && !activeSessionId) {
       const token = await getIdToken();
       if (token) {
-        const res = await fetch('/api/sessions/start', {
+        const res = await fetch(apiUrl('/api/sessions/start'), {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -547,7 +550,7 @@ export function StudyRoomWorkspace({ roomId, onLeave }: StudyRoomWorkspaceProps)
     const token = await getIdToken();
     if (!token) return;
 
-    const res = await fetch('/api/sessions/claim', {
+    const res = await fetch(apiUrl('/api/sessions/claim'), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -1014,7 +1017,7 @@ export function StudyRoomWorkspace({ roomId, onLeave }: StudyRoomWorkspaceProps)
             </div>
 
             <div className="relative flex items-center justify-center">
-              <svg width="260" height="260" className="-rotate-90">
+              <svg viewBox="0 0 260 260" className="-rotate-90 w-44 h-44 sm:w-56 sm:h-56 lg:w-[260px] lg:h-[260px]">
                 <circle
                   cx="130"
                   cy="130"
@@ -1039,7 +1042,7 @@ export function StudyRoomWorkspace({ roomId, onLeave }: StudyRoomWorkspaceProps)
                 />
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                <span className="text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400">
                   {timerMode === 'focus'
                     ? t('roomWorkspace.focusMode')
                     : timerMode === 'shortBreak'
@@ -1048,7 +1051,7 @@ export function StudyRoomWorkspace({ roomId, onLeave }: StudyRoomWorkspaceProps)
                     ? t('roomWorkspace.longBreak')
                     : t('roomWorkspace.customTimer')}
                 </span>
-                <span className="text-5xl font-bold font-mono tabular-nums tracking-tight mt-1">
+                <span className="text-4xl sm:text-5xl font-bold font-mono tabular-nums tracking-tight mt-1">
                   {formattedClock}
                 </span>
               </div>
@@ -1174,14 +1177,14 @@ export function StudyRoomWorkspace({ roomId, onLeave }: StudyRoomWorkspaceProps)
 
             {mediaError && <div className="text-xs text-[#FF647C]">{mediaError}</div>}
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 gap-3">
               {/* Local Video / Animated Avatar Card */}
               <div className="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-[#101322] aspect-video relative flex items-center justify-center">
                 {camOn || screenOn ? (
                   <video ref={localVideoRef} autoPlay muted playsInline className="w-full h-full object-cover" />
                 ) : (
                   <img
-                    src={profile?.avatarUrl || '/src/assets/images/avatar_scholar_showcase_1796245667798.jpg'}
+                    src={profile?.avatarUrl || assetUrl('src/assets/images/avatar_scholar_showcase_1796245667798.jpg')}
                     alt={profile?.username || t('calls.youLabel')}
                     referrerPolicy="no-referrer"
                     className={`w-14 h-14 rounded-full object-cover border-2 transition-all ${
@@ -1216,7 +1219,7 @@ export function StudyRoomWorkspace({ roomId, onLeave }: StudyRoomWorkspaceProps)
                       />
                     ) : (
                       <img
-                        src={m.avatarUrl || '/src/assets/images/avatar_scholar_showcase_1796245667798.jpg'}
+                        src={m.avatarUrl || assetUrl('src/assets/images/avatar_scholar_showcase_1796245667798.jpg')}
                         alt={m.username}
                         referrerPolicy="no-referrer"
                         className={`w-14 h-14 rounded-full object-cover border-2 ${
@@ -1232,10 +1235,27 @@ export function StudyRoomWorkspace({ roomId, onLeave }: StudyRoomWorkspaceProps)
                 ))}
             </div>
           </div>
+
+          {/* Mobile/Tablet Collapsible Room Chat Toggle */}
+          <button
+            type="button"
+            onClick={() => setMobileChatOpen((v) => !v)}
+            className="lg:hidden sm-touch-target w-full flex items-center justify-between px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#161A30] text-xs font-semibold text-slate-700 dark:text-slate-200"
+          >
+            <span className="inline-flex items-center gap-2">
+              <MessageSquare className="w-4 h-4 text-[#725CFF]" />
+              <span>{mobileChatOpen ? t('roomWorkspace.hideChat') : t('roomWorkspace.showChat')}</span>
+            </span>
+            <span className="font-mono text-[#725CFF]">{messages.length}</span>
+          </button>
         </div>
 
         {/* Right Panel: Chat, Shared Resources, Room Leaderboard */}
-        <div className="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#161A30] flex flex-col h-[670px] overflow-hidden">
+        <div
+          className={`${
+            mobileChatOpen ? 'flex' : 'hidden lg:flex'
+          } sm-chat-workspace lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#161A30] flex-col min-h-[440px] h-[68dvh] lg:h-[670px] overflow-hidden`}
+        >
           <div className="p-2 border-b border-slate-200 dark:border-slate-800 grid grid-cols-3 gap-1">
             {[
               { id: 'chat' as const, label: t('roomWorkspace.tabChat') },
@@ -1450,7 +1470,7 @@ export function StudyRoomWorkspace({ roomId, onLeave }: StudyRoomWorkspaceProps)
                     <div className="flex items-center gap-2.5">
                       <span className="font-mono font-bold tabular-nums text-[#725CFF] w-5">#{i + 1}</span>
                       <img
-                        src={m.avatarUrl || '/src/assets/images/avatar_scholar_showcase_1796245667798.jpg'}
+                        src={m.avatarUrl || assetUrl('src/assets/images/avatar_scholar_showcase_1796245667798.jpg')}
                         alt={m.username}
                         referrerPolicy="no-referrer"
                         className="w-8 h-8 rounded-full object-cover"

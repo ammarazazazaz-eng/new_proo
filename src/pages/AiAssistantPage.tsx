@@ -363,7 +363,7 @@ export function AiAssistantPage() {
 
       <div className="grid lg:grid-cols-12 gap-5">
         {/* Saved History Sidebar */}
-        <div className="lg:col-span-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#161A30] p-4 space-y-3 max-h-[600px] overflow-y-auto">
+        <div className="lg:col-span-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#161A30] p-4 space-y-3 max-h-[240px] lg:max-h-[600px] overflow-y-auto">
           <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
             <History className="w-3.5 h-3.5 text-[#725CFF]" />
             <span>{t('ai.savedHistory')} ({conversations.length})</span>
@@ -419,7 +419,7 @@ export function AiAssistantPage() {
         </div>
 
         {/* Main Streaming Chat Workspace */}
-        <div className="lg:col-span-9 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#161A30] flex flex-col h-[600px] overflow-hidden">
+        <div className="sm-chat-workspace lg:col-span-9 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#161A30] flex flex-col min-h-[460px] h-[68dvh] lg:h-[600px] overflow-hidden">
           <div className="px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 bg-slate-50/70 dark:bg-[#101322]/50">
             <div className="flex items-center gap-2 text-xs font-semibold">
               <Sparkles className="w-4 h-4 text-[#725CFF]" />

@@ -90,7 +90,7 @@ export function SettingsPage() {
 
           <div className="space-y-2">
             <div className="text-xs font-medium text-slate-500">{t('settings.themeLabel')}</div>
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               {([
                 { id: 'light' as ThemeMode, label: t('settings.themeLight') },
                 { id: 'dark' as ThemeMode, label: t('settings.themeDark') },
@@ -140,7 +140,7 @@ export function SettingsPage() {
 
           <div className="space-y-2">
             <label className="text-xs font-medium text-slate-500 block">{t('settings.languageLabel')}</label>
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               {[
                 { code: 'en' as LanguageCode, label: 'English (LTR)' },
                 { code: 'ar' as LanguageCode, label: 'العربية (RTL)' },

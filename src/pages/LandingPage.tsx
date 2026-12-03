@@ -16,6 +16,7 @@ import {
 import { useThemeAndI18n } from '../contexts/ThemeAndI18nContext';
 import { AnimatedBackground } from '../components/AnimatedBackground';
 import { MotionButton, MotionCard } from '../components/MotionPrimitives';
+import { assetUrl } from '../lib/runtimeConfig';
 import { LanguageCode, PageRoute } from '../types/studymate';
 
 interface LandingPageProps {
@@ -31,19 +32,19 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
       title: t('landing.room1Title'),
       meta: t('landing.room1Meta'),
       description: t('landing.room1Desc'),
-      image: '/src/assets/images/room_silent_library_1796245667657.jpg',
+      image: assetUrl('src/assets/images/room_silent_library_1796245667657.jpg'),
     },
     {
       title: t('landing.room2Title'),
       meta: t('landing.room2Meta'),
       description: t('landing.room2Desc'),
-      image: '/src/assets/images/room_coding_lab_1796245666863.jpg',
+      image: assetUrl('src/assets/images/room_coding_lab_1796245666863.jpg'),
     },
     {
       title: t('landing.room3Title'),
       meta: t('landing.room3Meta'),
       description: t('landing.room3Desc'),
-      image: '/src/assets/images/room_exam_prep_1796245667609.jpg',
+      image: assetUrl('src/assets/images/room_exam_prep_1796245667609.jpg'),
     },
   ];
 
@@ -204,9 +205,9 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
             transition={{ duration: 0.4, delay: 0.08 }}
             className="lg:col-span-6"
           >
-            <div className="relative h-full min-h-[340px] rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900 shadow-xl">
+            <div className="relative h-full min-h-[240px] sm:min-h-[340px] rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900 shadow-xl">
               <img
-                src="/src/assets/images/hero_study_workspace_1796245666527.jpg"
+                src={assetUrl('src/assets/images/hero_study_workspace_1796245666527.jpg')}
                 alt={t('landing.heroOverlayTitle')}
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"

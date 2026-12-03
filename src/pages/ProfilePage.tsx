@@ -4,13 +4,14 @@ import { Save, Shield } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useToast } from '../contexts/ToastContext';
 import { COUNTRIES, getCountryFlag, REGIONAL_COMMUNITIES, REGIONS } from '../lib/i18n';
+import { assetUrl } from '../lib/runtimeConfig';
 import { MotionButton, MotionCard } from '../components/MotionPrimitives';
 
 const AVATAR_PRESETS = [
-  '/src/assets/images/avatar_scholar_showcase_1796245667798.jpg',
-  '/src/assets/images/room_silent_library_1796245667657.jpg',
-  '/src/assets/images/room_coding_lab_1796245666863.jpg',
-  '/src/assets/images/room_exam_prep_1796245667609.jpg',
+  assetUrl('src/assets/images/avatar_scholar_showcase_1796245667798.jpg'),
+  assetUrl('src/assets/images/room_silent_library_1796245667657.jpg'),
+  assetUrl('src/assets/images/room_coding_lab_1796245666863.jpg'),
+  assetUrl('src/assets/images/room_exam_prep_1796245667609.jpg'),
 ];
 
 export function ProfilePage() {

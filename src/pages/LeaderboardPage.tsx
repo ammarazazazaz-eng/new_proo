@@ -5,6 +5,7 @@ import { collection, onSnapshot, query, where } from 'firebase/firestore';
 import { useAuth } from '../contexts/AuthContext';
 import { db, handleFirestoreError, OperationType } from '../lib/firebase';
 import { COUNTRIES, getCountryFlag, REGIONAL_COMMUNITIES } from '../lib/i18n';
+import { assetUrl } from '../lib/runtimeConfig';
 import { AnimatedCounter, AnimatedEmptyState, MotionCard } from '../components/MotionPrimitives';
 import { UserPublicProfile } from '../types/studymate';
 
@@ -194,7 +195,7 @@ export function LeaderboardPage() {
                 <span>#{idx + 1}</span>
               </div>
               <img
-                src={student.avatarUrl || '/src/assets/images/avatar_scholar_showcase_1796245667798.jpg'}
+                src={student.avatarUrl || assetUrl('src/assets/images/avatar_scholar_showcase_1796245667798.jpg')}
                 alt={student.username}
                 referrerPolicy="no-referrer"
                 className="w-16 h-16 rounded-full object-cover border-2 border-[#725CFF]/30"
@@ -232,7 +233,7 @@ export function LeaderboardPage() {
       {filtered.length === 0 ? (
         <AnimatedEmptyState title={t('leaderboard.empty')} icon={<Trophy className="w-6 h-6" />} />
       ) : (
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#171B2E]/95 overflow-x-auto">
+        <div className="sm-responsive-table-wrap rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#171B2E]/95 overflow-x-auto">
           <table className="w-full text-sm text-start">
             <thead className="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
               <tr>
@@ -255,7 +256,7 @@ export function LeaderboardPage() {
                   <td className="py-3 px-4">
                     <div className="flex items-center gap-2.5">
                       <img
-                        src={s.avatarUrl || '/src/assets/images/avatar_scholar_showcase_1796245667798.jpg'}
+                        src={s.avatarUrl || assetUrl('src/assets/images/avatar_scholar_showcase_1796245667798.jpg')}
                         alt={s.username}
                         referrerPolicy="no-referrer"
                         className="w-7 h-7 rounded-full object-cover"
